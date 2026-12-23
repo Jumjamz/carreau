@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deviens testeur de Carreau</title>
+<meta name="description" content="Teste Carreau avant sa sortie : sudoku, mots mêlés, mots croisés, mots fléchés et Zip.">
+<meta property="og:title" content="Deviens testeur de Carreau">
+<meta property="og:description" content="Sudoku, mots mêlés, mots croisés, mots fléchés et Zip, sans pub. 1 minute pour s'inscrire.">
+<meta property="og:image" content="https://jumjamz.github.io/carreau/icon-512.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<style>
+@font-face{font-family:Fredoka;font-weight:700;src:url(../fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;src:url(../nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;src:url(../nunito-latin-800-normal.woff2) format('woff2')}
+:root{--bg:#fff6ea;--ink:#3a2333;--mute:#7a5f6d;--line:#f0dcc4;--card:#fffdf8;--blue:#3d55e8;--blue2:#22339a;--green:#79b83f;--green2:#4f8a24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.5 Nunito,system-ui,sans-serif}
+header{background:var(--blue);color:#fff;text-align:center;padding:28px 20px 34px;border-radius:0 0 28px 28px}
+header img{width:88px;height:88px;border-radius:22px;box-shadow:0 6px 0 var(--blue2)}
+h1{font:700 26px/1.2 Fredoka,system-ui,sans-serif;margin:14px 0 6px}
+header p{margin:0;opacity:.9;font-weight:700}
+main{max-width:460px;margin:-18px auto 0;padding:0 16px 40px}
+.step{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:start}
+.num{grid-row:span 3;width:40px;height:40px;border-radius:12px;background:var(--line);color:var(--ink);display:grid;place-items:center;font:700 20px Fredoka,system-ui,sans-serif}
+.step h2{font:700 18px/1.3 Fredoka,system-ui,sans-serif;margin:7px 0 0}
+.step p{margin:0;color:var(--mute);font-size:14px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--blue);color:#fff;border-radius:14px;padding:13px;margin-top:10px;font:800 16px Nunito,system-ui,sans-serif;box-shadow:0 4px 0 var(--blue2)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue2)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.step.next{border-color:var(--blue)}
+.step.next .num{background:var(--blue);color:#fff}
+.step.done .num{background:var(--green);color:#fff}
+.step.done .btn{background:#e8e2da;color:var(--mute);box-shadow:0 4px 0 #cfc6bb}
+.step.done h2::after{content:" ✓";color:var(--green2)}
+.tip{background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;color:var(--mute);margin-top:18px}
+.tip b{color:var(--ink)}
+.tip p{margin:0 0 6px}
+footer{text-align:center;font-size:13px;color:var(--mute)}
+footer a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="../icon-192.png" alt="Icône de Carreau" width="88" height="88">
+  <h1 data-t="title">Deviens testeur de Carreau</h1>
+  <p data-t="sub">Sudoku, mots mêlés, mots croisés, mots fléchés et Zip. Sans pub.</p>
+</header>
+<main>
+  <section class="step" id="s1">
+    <span class="num">1</span>
+    <h2 data-t="h1">Rejoins le groupe des testeurs</h2>
+    <p data-t="p1">Une page Google s'ouvre : clique sur « Rejoindre le groupe », puis reviens ici.</p>
+    <a class="btn" data-step="1" href="https://groups.google.com/g/carreau-testeurs/about" target="_blank" rel="noopener" data-t="b1">Rejoindre le groupe</a>
+  </section>
+  <section class="step" id="s2">
+    <span class="num">2</span>
+    <h2 data-t="h2">Deviens testeur</h2>
+    <p data-t="p2">Clique sur « Devenir testeur » sur la page qui s'ouvre.</p>
+    <a class="btn" data-step="2" href="https://play.google.com/apps/testing/fr.caltio.carreau" target="_blank" rel="noopener" data-t="b2">Devenir testeur</a>
+  </section>
+  <section class="step" id="s3">
+    <span class="num">3</span>
+    <h2 data-t="h3">Installe le jeu</h2>
+    <p data-t="p3">Si le jeu n'apparaît pas tout de suite, attends quelques minutes et réessaie.</p>
+    <a class="btn" data-step="3" href="https://play.google.com/store/apps/details?id=fr.caltio.carreau" target="_blank" rel="noopener" data-t="b3">Installer Carreau</a>
+  </section>
+  <div class="tip">
+    <p data-t="t1"><b>Même compte partout :</b> utilise le compte Google de ton Play Store pour les 3 étapes.</p>
+    <p data-t="t2"><b>Android uniquement</b> (téléphone ou tablette).</p>
+    <p data-t="t3" style="margin:0"><b>Garde le jeu 14 jours</b> et joues-y de temps en temps : c'est ce qui permet de le publier pour tout le monde. Merci !</p>
+  </div>
+  <footer><p data-t="f">Un bug, une idée ? <a href="mailto:caltio.app@gmail.com">caltio.app@gmail.com</a></p></footer>
+</main>
+<script>
+const EN = {
+  title: 'Become a Carreau tester', sub: 'Sudoku, word search, crossword, arrow words and Zip. No ads.',
+  h1: 'Join the testers group', p1: 'A Google page opens: tap "Join group", then come back here.', b1: 'Join the group',
+  h2: 'Become a tester', p2: 'Tap "Become a tester" on the page that opens.', b2: 'Become a tester',
+  h3: 'Install the game', p3: "If the game doesn't show up yet, wait a few minutes and try again.", b3: 'Install Carreau',
+  t1: '<b>Same account everywhere:</b> use your Play Store Google account for all 3 steps.',
+  t2: '<b>Android only</b> (phone or tablet).',
+  t3: '<b>Keep the game for 14 days</b> and play now and then: that is what lets it launch for everyone. Thank you!',
+  f: 'Found a bug or have an idea? <a href="mailto:caltio.app@gmail.com">caltio.app@gmail.com</a>'
+};
+if (!/^fr/i.test(navigator.language || 'fr')) {
+  document.documentElement.lang = 'en'; document.title = EN.title;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = EN[el.dataset.t]; if (v) el.innerHTML = v; });
+}
+const KEY = 'carreau.testeur';
+let done = 0; try { done = +localStorage.getItem(KEY) || 0; } catch (e) {}
+function paint() {
+  [1, 2, 3].forEach(n => {
+    const s = document.getElementById('s' + n);
+    s.classList.toggle('done', n <= done);
+    s.classList.toggle('next', n === done + 1);
+  });
+}
+document.querySelectorAll('[data-step]').forEach(a => a.addEventListener('click', () => {
+  done = Math.max(done, +a.dataset.step); try { localStorage.setItem(KEY, done); } catch (e) {} paint();
+}));
+paint();
+</script>
+</body>
+</html>
