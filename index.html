@@ -926,12 +926,12 @@ html.rtl .sheet,html.rtl .bubble,html.rtl .note,html.rtl .card,html.rtl .setrow,
 .p-briques{background:linear-gradient(90deg,rgba(255,255,255,.35) 2px,transparent 2px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.35) 2px,transparent 2px) 14px 14px/28px 28px,linear-gradient(rgba(255,255,255,.35) 2px,transparent 2px) 0 0/14px 14px,var(--w2)}
 .wi{position:absolute;top:9px;width:80px;height:76px;transform:translateX(-50%)}
 .wi svg{width:100%;height:100%;display:block;overflow:visible}
-.door{position:absolute;bottom:-9px;width:84px;height:88px;transform:translateX(-50%);background:linear-gradient(#3a2333,#5a3a4a);border:7px solid #8a5a3c;border-bottom:0;border-radius:42px 42px 0 0;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
-.door::after{content:'';position:absolute;inset:14px 10px 0;border-radius:28px 28px 0 0;background:radial-gradient(circle at 50% 100%,rgba(255,214,140,.75),transparent 72%)}
+.mdoor{position:absolute;bottom:-9px;width:84px;height:88px;transform:translateX(-50%);background:linear-gradient(#3a2333,#5a3a4a);border:7px solid #8a5a3c;border-bottom:0;border-radius:42px 42px 0 0;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.mdoor::after{content:'';position:absolute;inset:14px 10px 0;border-radius:28px 28px 0 0;background:radial-gradient(circle at 50% 100%,rgba(255,214,140,.75),transparent 72%)}
 .wsky{fill:#9fdcf7}.wsun{fill:#ffd34d}.wstar{fill:#fff;opacity:0}
 .night .wsky{fill:#2b2e66}.night .wsun{fill:#f8efcf}.night .wstar{opacity:1}
 .night .bwall::after{content:'';position:absolute;inset:0 0 -9px;background:rgba(24,12,44,.42);pointer-events:none}
-.bwall .door{z-index:1}
+.bwall .mdoor{z-index:1}
 .room.locked .bwall{filter:grayscale(.65) brightness(.95)}
 .ray{position:absolute;top:96px;width:110px;height:360px;background:linear-gradient(rgba(255,240,190,.5),rgba(255,240,190,0));clip-path:polygon(22% 0,78% 0,120% 100%,-20% 100%);transform-origin:50% 0;transform:skewX(-14deg);pointer-events:none}
 .night .ray{opacity:.12}
@@ -2833,7 +2833,7 @@ function roomScene(ch, ri, house, W, H, WALLH, tiles, nx, locked) {
   const hung = spots.map((x, q) => { const win = q % 3 === (spots.length > 1 ? wi : 0) && (q < 3 || W > 520); const it = win ? 'win' : items[used++]; return it ? `<span class="wi" style="left:${x.toFixed(0)}px">${A.wallItem(it, house, sc.k)}</span>` : ''; }).join('');
   const nA = sc.a === 'souris' || sc.a === 'araignee' ? 1 : sc.a === 'papillons' ? 3 : sc.a === 'confettis' || sc.a === 'petales' ? 7 : 5;
   const amb = locked ? '' : Array.from({ length: nA }, (_, k) => `<span class="amb a-${sc.a}" style="left:${(((k * 61 + ri * 17) % 86) + 7) * W / 100}px;top:${sc.a === 'araignee' ? WALLH + 4 : WALLH + 60 + ((k * 397 + ri * 131) % (H - WALLH - 260))}px;--d:${-(k * 2.7 + ri * .6).toFixed(1)}s;--t:${9 + (k * 5) % 7}s">${A.AMB[sc.a](k)}</span>`).join('');
-  return `<span class="ray" style="left:${W * .12}px"></span><span class="ray b" style="left:${W * .58}px"></span><div class="bwall p-${sc.w[2]}" style="height:${WALLH}px;--w1:${pal(sc.w[0])};--w2:${pal(sc.w[1])}">${hung}<span class="door" style="left:${nx}px"></span></div>${html}${amb}`;
+  return `<span class="ray" style="left:${W * .12}px"></span><span class="ray b" style="left:${W * .58}px"></span><div class="bwall p-${sc.w[2]}" style="height:${WALLH}px;--w1:${pal(sc.w[0])};--w2:${pal(sc.w[1])}">${hung}<span class="mdoor" style="left:${nx}px"></span></div>${html}${amb}`;
 }
 function drawMap(fresh) {
   const pid = mapPid, P = PATHS[pid], st = S.p[pid], cur = Math.min(st.lvl, MAX);
