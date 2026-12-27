@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Carreau: Mots Croisés, Sudoku",
+  "name": "Carreau: Mots Mêlés, Sudoku",
   "short_name": "Carreau",
-  "description": "Sudoku, mots mêlés, mots croisés, mots fléchés et Zip : 5 jeux de grilles avec Biscotte le chat, sans pub, même hors ligne.",
+  "description": "Sudoku, mots mêlés, mots croisés, mots fléchés, mots casés et Zip : 6 jeux de grilles avec Biscotte le chat, sans pub, même hors ligne.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./",
@@ -18,7 +18,7 @@
     { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "capture-pc-1.jpg", "sizes": "1920x1080", "type": "image/jpeg", "form_factor": "wide", "label": "La maison de Biscotte et les 5 jeux" },
+    { "src": "capture-pc-1.jpg", "sizes": "1920x1080", "type": "image/jpeg", "form_factor": "wide", "label": "La maison de Biscotte et les 6 jeux" },
     { "src": "capture-pc-2.jpg", "sizes": "1920x1080", "type": "image/jpeg", "form_factor": "wide", "label": "Sudoku" },
     { "src": "capture-pc-3.jpg", "sizes": "1920x1080", "type": "image/jpeg", "form_factor": "wide", "label": "Mots croisés" },
     { "src": "capture-mobile-1.jpg", "sizes": "540x960", "type": "image/jpeg", "form_factor": "narrow", "label": "Accueil" },
