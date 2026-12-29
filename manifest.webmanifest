@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Carreau: Mots Mêlés, Sudoku",
   "short_name": "Carreau",
-  "description": "Sudoku, mots mêlés, mots croisés, mots fléchés, mots casés et Zip : 6 jeux de grilles avec Biscotte le chat, sans pub, même hors ligne.",
+  "description": "Sudoku, mots mêlés, mots croisés, mots fléchés, mots casés et chemin des nombres : 6 jeux de grilles avec Biscotte le chat, sans pub, même hors ligne.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./",

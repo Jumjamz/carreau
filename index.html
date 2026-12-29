@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Carreau</title>
-<meta name="claude:search" content="Carreau est un jeu de grilles pour mobile, tablette et ordinateur : sudoku, mots mêlés, mots croisés, mots casés, mots fléchés et Zip, un jeu de chemin numéroté. On choisit un parcours sur la façade d'une maison méditerranéenne, puis on grimpe niveau après niveau à travers des pièces décorées, guidé par Biscotte, un chat roux. Obstacles progressifs, défi du jour, jokers, boutique de tenues et de carreaux, façon jeu à niveaux.">
+<meta name="claude:search" content="Carreau est un jeu de grilles pour mobile, tablette et ordinateur : sudoku, mots mêlés, mots croisés, mots casés, mots fléchés et chemin des nombres. On choisit un parcours sur la façade d'une maison méditerranéenne, puis on grimpe niveau après niveau à travers des pièces décorées, guidé par Biscotte, un chat roux. Obstacles progressifs, défi du jour, jokers, boutique de tenues et de carreaux, façon jeu à niveaux.">
 <meta name="theme-color" content="#3d55e8">
-<meta name="description" content="Sudoku, mots mêlés, mots croisés, mots fléchés, mots casés et Zip : 6 jeux de grilles sans pub, même hors ligne.">
+<meta name="description" content="Sudoku, mots mêlés, mots croisés, mots fléchés, mots casés et chemin des nombres : 6 jeux de grilles sans pub, même hors ligne.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var m=(JSON.parse(localStorage.getItem('carreau.v1'))||{}).mode||'auto',t=document.documentElement.getAttribute('data-theme');if(m==='night'||(m==='auto'&&(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))))document.documentElement.classList.add('night')}catch(e){}</script>
@@ -793,7 +793,7 @@ html.rtl .sheet,html.rtl .bubble,html.rtl .note,html.rtl .card,html.rtl .setrow,
 .cc .c.word{background:color-mix(in srgb,var(--pc) 20%,var(--bd))}
 .cc .c.sel{background:color-mix(in srgb,var(--pc) 42%,var(--bd));box-shadow:inset 0 0 0 2px var(--pc)}
 .th-nuit .cc,.th-nuit .cc .k{background:#0b0f22;border-color:#0b0f22}
-/* pastilles des nombres du Zip */
+/* pastilles des nombres */
 .n.pin{background:none!important;width:88%!important;color:#fff!important;position:relative}
 .n.pin svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .n.pin b{position:relative;z-index:1;font:inherit;text-shadow:0 1px 2px rgba(0,0,0,.45)}
@@ -808,7 +808,7 @@ html.rtl .sheet,html.rtl .bubble,html.rtl .note,html.rtl .card,html.rtl .setrow,
 .zp .n.pin.hit{transform:scale(1.08)}
 .zp .n.pin.hit svg{filter:drop-shadow(0 0 2px var(--pc)) drop-shadow(0 0 2px var(--pc))}
 .pv.zpins{display:flex;align-items:center;justify-content:center;gap:2px}
-.pv.zpins .pvn:not(.pin){background:var(--bi);color:var(--bd);border-radius:50%;width:26%!important}
+.pv.zpins .pvn:not(.pin){background:linear-gradient(180deg,#fffdf8,#f3e6d3);color:#3a2333;border-radius:26%;box-shadow:inset 0 0 0 2px #13a3a0,0 2px 0 rgba(58,35,51,.25);width:26%!important}
 .pv.zpins .pvn{width:32%!important;aspect-ratio:1;display:grid;place-items:center;font:700 15px/1 var(--disp)}
 </style>
 
@@ -1447,6 +1447,33 @@ button.tro:active>span{transform:translateY(-4px)}.trst{display:flex;justify-con
 .defs h3,.side .wl .dfh,.side .wl section>h3{font:700 14px/1.2 var(--disp);color:var(--mute);margin:8px 8px 4px}
 .side .wl section:has(.df){display:block;padding:4px 0}
 @media (min-width:980px) and (min-aspect-ratio:1/1) and (min-height:560px){.stage.has-side ~ .controls .cluebar .lst{display:none}}
+/* 1.0.6 : nombres sur de petits carreaux */
+.zp .n:not(.pin){width:68%;border-radius:26%;background:linear-gradient(180deg,#fffdf8,#f3e6d3);color:#3a2333;box-shadow:inset 0 0 0 calc(var(--cell)*.05) var(--pc),0 calc(var(--cell)*.045) 0 rgba(58,35,51,.28);font-size:calc(var(--cell)*.34)}
+.zp .n.hit:not(.pin){background:var(--pc);color:var(--on);box-shadow:inset 0 0 0 calc(var(--cell)*.05) #fffdf8,0 calc(var(--cell)*.045) 0 rgba(58,35,51,.28)}
+/* 1.0.6 : guide du premier niveau */
+.paw{position:absolute;left:0;top:0;width:44px;height:57px;margin:5px 0 0 -22px;z-index:40;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 4px 5px rgba(40,22,36,.35))}.paw svg{display:block;width:100%;height:100%}
+.coachon{box-shadow:0 0 0 3px #f2994a!important;position:relative;z-index:3;border-radius:8px}
+#game.popbud.coach .buddy{opacity:1}#game.popbud.coach .goals{opacity:0}
+/* 1.0.6 : aide, message, partage */
+.helps{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;padding:10px 0;border-bottom:2px solid var(--line)}
+.helps button{display:flex;align-items:center;gap:9px;min-height:50px;padding:6px 12px;border-radius:14px;background:var(--soft);color:var(--ink);font:600 14.5px/1.15 var(--disp);text-align:start}.helps svg{width:24px;height:24px;flex:none}.helps span{min-width:0;overflow-wrap:anywhere}
+.rulz{display:grid;gap:10px;margin:6px 0 14px;text-align:start}.rulz>div{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px}.rulz i{flex:none;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--c) 45%,#2a1b2e);display:grid;place-items:center;overflow:hidden}.rulz i svg{width:36px;height:36px}.rulz p{margin:0;font-size:14.5px;line-height:1.4;text-align:start}.rulz b{display:block;color:var(--ink);font:700 16px/1.25 var(--disp)}
+.seg.wr{display:flex;width:100%;margin:4px 0 10px}.seg.wr button{flex:1}
+#wrT{display:block;width:100%;min-height:130px;resize:none;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:500 16px/1.45 "Nunito Sans",sans-serif;padding:12px 14px;-webkit-user-select:text;user-select:text}#wrT:focus{outline:3px solid #f2994a;outline-offset:1px}
+.wrn{font-size:12.5px!important;line-height:1.4!important;margin:8px 0 12px!important;text-align:start!important}.wrs{color:#b3261e!important;font-weight:700;text-align:start!important}html.night .wrs{color:#ffb4a9!important}
+.sheet .btn:disabled{opacity:.5}.link.plain{background:none;color:var(--mute);margin-top:2px}
+.pillmsg{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:88%;width:max-content;background:#3a2333;color:#fffaf0;border-radius:22px;padding:12px 20px;font:600 15px/1.3 var(--disp);text-align:center;box-shadow:0 8px 22px rgba(40,22,36,.3)}
+#scrim.clavier #wrT{min-height:84px;height:84px}#scrim.clavier .wrn{display:none}
+/* 1.0.6 : chronomètre */
+.chr{display:inline-flex;align-items:center;gap:3px;margin-inline-start:8px;color:var(--ink);white-space:nowrap;vertical-align:bottom}.chr svg{width:14px;height:14px;flex:none}.chr b{font:700 1.06em/1.2 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
+@media (max-width:389px){#gameTitle small{font-size:12px;letter-spacing:-.01em}.chr{margin-inline-start:5px;gap:2px}.chr svg{width:12px;height:12px}}@media (max-width:345px){#gameTitle{font-size:16px}#gameTitle small{font-size:10.5px}}
+.tmrow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:4px 0 10px;color:var(--ink);font:600 15px/1.2 var(--disp)}.tmrow svg{width:22px;height:22px;flex:none}.tmrow b{font:800 21px/1.1 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}.tmrow small{font:600 13.5px/1.2 "Nunito Sans",sans-serif;color:var(--mute)}.tmrow em{font-style:normal;font-size:14px;padding:4px 10px;border-radius:12px;background:#ffd75a;color:#3a2333}
+/* 1.0.6 : confidentialité et crédits */
+.scene .plaque.pdoor{white-space:normal;width:max-content;max-width:calc(var(--u) * var(--mw));text-wrap:balance;line-height:1.08}
+#mapTitle b{font-weight:inherit}#mapTitle.two b{font-size:15px;line-height:1.05;display:inline-block;text-wrap:balance}#mapTitle.two{line-height:1.05}#mapTitle.two small{font-size:11.5px;margin-top:1px}
+.legaltxt{text-align:start;font-size:14.5px;line-height:1.5;margin:4px 0 12px}.legaltxt p{margin:0 0 12px;text-align:start;overflow-wrap:anywhere}
+.lictxt{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:500 11.5px/1.5 "Nunito Sans",sans-serif;max-height:55vh;overflow:auto;margin:6px 0 14px;-webkit-user-select:text;user-select:text}
+.sheet.legal a.link{display:inline-block;padding:10px;color:inherit;text-decoration:underline}
 </style>
 <section id="defis" class="view" hidden>
   <div class="bar">
@@ -2662,7 +2689,7 @@ function glyph(type, x, y) {
     const grid = ['...', '.#.', '...', '.#.'].map((r, b) => [...r].map((ch, a) => (ch === '#' ? '' : `<rect x="${X0 + a * c + .6}" y="${Y0 + b * c + .6}" width="${c - 1.200}" height="${c - 1.200}" rx="1.300" fill="#fffaf0"/>${b ? '' : `<text x="${X0 + (a + .5) * c}" y="${Y0 + 10.200}" font-size="10.500" fill="#b3263c" ${F}>${'MOT'[a]}</text>`}`)).join('')).join('');
     return `<g transform="translate(${cx} ${top + 23}) scale(.86) translate(${-cx} ${-(top + 25.500)})">${list}<rect x="${X0 - 1.500}" y="${Y0 - 1.500}" width="${3 * c + 3}" height="${4 * c + 3}" rx="3.200" fill="#2b1a3a"/>${grid}</g>`;
   }
-  return `<g><path d="M${cx - 20} ${top + 4}h40v14h-40v14h40v14" stroke="${C.turq}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${[[cx - 20, top + 4, 1], [cx + 20, top + 18, 2], [cx + 20, top + 46, 3]].map(([a, b, t]) => `<circle cx="${a}" cy="${b}" r="7" fill="${s}"/><text x="${a}" y="${b + 3.6}" font-family="Bricolage Grotesque,system-ui" font-weight="700" font-size="10" fill="var(--inside)" text-anchor="middle">${t}</text>`).join('')}</g>`;
+  return `<g><path d="M${cx - 20} ${top + 4}h40v14h-40v14h40v14" stroke="${C.turq}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${[[cx - 20, top + 4, 1], [cx + 20, top + 18, 2], [cx + 20, top + 46, 3]].map(([a, b, t]) => `<rect x="${a - 7}" y="${b - 7}" width="14" height="14" rx="3.600" fill="#fffaf0" stroke="#3a2333" stroke-width="1.600"/><text x="${a}" y="${b + 3.6}" font-family="Bricolage Grotesque,system-ui" font-weight="700" font-size="10" fill="#3a2333" text-anchor="middle">${t}</text>`).join('')}</g>`;
 }
 const WIMG = { sudoku: 0, meles: 1, croises: 2, fleches: 3, mx: 4 };
 function windowSVG(x, y, i, type, c) {
@@ -2779,7 +2806,7 @@ const PATHS = {
   meles:   { name: T("Mots mêlés"),   c: A.C.saf,  on: '#3a2333', gen: Gen.wordsearch },
   croises: { name: T("Mots casés"), c: A.C.rose, on: '#ffffff', gen: Gen.croises },
   fleches: { name: T("Mots fléchés"), c: '#79b83f', on: '#2e1d28', gen: Gen.fleches },
-  zip:     { name: 'Zip',          c: A.C.turq, on: '#ffffff', gen: Gen.zip },
+  zip:     { name: T("Chemin des nombres"),          c: A.C.turq, on: '#ffffff', gen: Gen.zip },
   mx:      { name: T("Mots croisés"), c: '#7d55c7', on: '#ffffff', gen: Gen.crossword },
 };
 const ORDER = ['sudoku', 'meles', 'croises', 'fleches', 'zip', 'mx']; // le rang donne les numéros de boss : on ajoute toujours à la fin
@@ -2863,13 +2890,13 @@ function setObj(pid, L, mask) {
   st.obj = put(st.obj, m); st.stars = put(st.stars, bits(m)); return bits(m) - bits(old);
 }
 const totalStars = pid => [...S.p[pid].stars].reduce((a, b) => a + +b, 0);
-const streakNow = () => (S.last === today() || S.last === yesterday() ? S.streak : 0);
-function touchStreak() { const t = today(); if (S.last !== t) { S.streak = S.last === yesterday() ? S.streak + 1 : 1; S.last = t; } }
+const streakNow = () => S.streak || 0; // jours joués, jamais remis à zéro
+function touchStreak() { const t = today(); if (S.last !== t) { S.streak = (S.streak || 0) + 1; S.last = t; } }
 /* ---------- statistiques, quêtes du jour et succès ---------- */
 function inc(k, v = 1) { S.stats[k] = (S.stats[k] || 0) + v; }
 function qDay() { if (S.q.d !== today()) S.q = { d: today(), p: {}, c: {} }; return S.q; }
 function qAdd(k, v = 1) { if (!v) return; const q = qDay(); q.p[k] = (q.p[k] || 0) + v; }
-/* humeur de Biscotte selon le temps passé sans jouer (façon Duolingo) */
+/* humeur de Biscotte selon le temps passé sans jouer */
 function daysAway() { if (!S.lastPlay) return 0; const [y, m, d] = S.lastPlay.split('-').map(Number); const a = new Date(y, m - 1, d), b = new Date(); b.setHours(0, 0, 0, 0); return Math.round((b - a) / 864e5); }
 function moodState(d = daysAway()) { return d >= 10 ? 'valise' : d >= 5 ? 'poussiere' : d >= 3 ? 'triste' : d >= 2 ? 'ennui' : ''; }
 const MOOD_LINES = {
@@ -2955,12 +2982,12 @@ new MutationObserver(applyMode).observe(document.documentElement, { attributes: 
 const modeLab = () => (document.documentElement.classList.contains('night') ? T("Mode jour") : T("Mode nuit"));
 function toggleDayNight() { S.seen['night'] = 1; const night = document.documentElement.classList.contains('night'); S.mode = night ? 'day' : 'night'; save(); applyMode(); sfx.tap(); const l = $('.sunlab'); if (l) { l.textContent = modeLab(); l.parentNode.classList.remove('hint'); } }
 
-/* ---------- notifications façon Duolingo ---------- */
+/* ---------- rappels ---------- */
 // Pont natif : défini par native.js dans l'application Android/iOS (Capacitor), absent dans le navigateur.
 const CAP = window.CarreauNative || null;
 function notifFor(day) {
   const s = streakNow() || S.streak, t = PATHS[dailyType(new Date(Date.now() + day * 864e5))].name.toLowerCase();
-  if (day <= 1) return s > 1 ? [T("Ta série de {n} jours t'attend", {n: s}), T("Biscotte a déjà sorti les crayons. Une grille et la série continue.")] : [T("Le défi du jour est arrivé"), T("Aujourd'hui, c'est {game}. Biscotte parie qu'il le finit avant toi.", {game: t})];
+  if (day <= 1) return s > 1 ? [T("Déjà {n} jours joués", {n: s}), T("Biscotte a déjà sorti les crayons. Une petite grille ?")] : [T("Le défi du jour est arrivé"), T("Aujourd'hui, c'est {game}. Biscotte parie qu'il le finit avant toi.", {game: t})];
   if (day === 2) return [T("Biscotte s'ennuie"), T("Il a recompté les carreaux du chemin. Il manque toujours le tien.")];
   if (day === 3) return [T("Biscotte a renversé ton pot de crayons"), T("Exprès. Il dit que ça ira mieux si tu reviens.")];
   if (day === 4) return [T("Toc toc"), T("Biscotte gratte à la porte. Juste une petite grille ?")];
@@ -2973,7 +3000,7 @@ const NOTIF_DAYS = [1, 2, 3, 4, 5, 7, 10, 14];
 const notifChannel = () => ({ id: 'biscotte', name: T("Rappels de Biscotte"), description: T("Les petits mots de Biscotte"), importance: 4, sound: 'miaou.wav', vibration: true, visibility: 1 });
 let schedBusy = false;
 async function scheduleNotifs() {
-  // Dans l'app native : on annule puis on reprogramme à chaque ouverture, comme Duolingo.
+  // Dans l'app native : on annule puis on reprogramme à chaque ouverture.
   const LN = CAP && CAP.LocalNotifications; if (!LN || schedBusy) return;
   schedBusy = true;
   try {
@@ -3170,7 +3197,9 @@ const DAILY_LEVEL = { sudoku: 152, meles: 70, croises: 140, fleches: 122, zip: 1
 const WD = [0, 1, 2, 3, 4, 5, 6].map(i => fmtDate(new Date(2023, 0, 1 + i), { weekday: 'long' }));
 const MO = [...Array(12).keys()].map(i => fmtDate(new Date(2023, i, 1), { month: 'long' }));
 const cap1 = x => x ? x[0].toLocaleUpperCase(LANG) + x.slice(1) : x;
+const fresh1 = () => !S.stats.win && ORDER.every(k => S.p[k].lvl === 1);
 function homeLine() {
+  if (fresh1()) return T("Bienvenue ! Choisis un jeu, je te montre comment on joue.");
   if (!S.seen['night'] && ORDER.some(p => S.p[p].lvl > 2) && (S.seen['n-tip'] || 0) < 4) { S.seen['n-tip'] = (S.seen['n-tip'] || 0) + 1; save(); return T("Touche le soleil ou la lune, là-haut : ça passe du mode jour au mode nuit."); }
   const m = MOOD_LINES[moodState()]; return m ? pickOne(m) : pickOne(LINES_HOME); }
 function weekDays() { const d = new Date(), wd = (d.getDay() + 6) % 7, out = []; for (let i = 0; i < 7; i++) { const x = new Date(d); x.setDate(d.getDate() - wd + i); out.push(x); } return out; }
@@ -3181,7 +3210,7 @@ let homeSize = '';
 function renderHome() {
   requestAnimationFrame(() => { const c = $('.calsign'); if (!c) return; const b = $('b', c); let f = parseFloat(getComputedStyle(b).fontSize); while (c.scrollHeight > c.clientHeight + 1 && f > 12) { f -= 1; b.style.fontSize = f + 'px'; b.style.lineHeight = '1'; } }); // le nom du défi tient toujours sur la feuille du calendrier
   setPath(S.recent);
-  $('#homeWallet').innerHTML = `${streakNow() ? `<span class="pill flame" title="${T("Jours joués d'affilée")}">${I.flame}<b>${streakNow()}</b></span>` : ''}${wallet(1)}`;
+  $('#homeWallet').innerHTML = `${streakNow() ? `<span class="pill flame" title="${T("Jours joués")}">${I.flame}<b>${streakNow()}</b></span>` : ''}${wallet(1)}`;
   $('#homeLogo').innerHTML = A.logo(catOpts('idle', true));
   setIcon();
   const sc = $('#scene');
@@ -3199,7 +3228,7 @@ function renderHome() {
       <span class="plaque" style="${at(w.x + A.WW * Lh.k / 2, w.y + (A.WH + 12) * Lh.k)};--c:${P.c};--o:${P.on}">${P.name}<small>${T("Niveau {n}", {n: L})}</small></span>`;
   }).join('') +
     `<button class="winbtn door" data-p="${dp}" style="${pct(dw.x - 10, dw.y, dw.w + 20, dw.h)}" aria-label="${PATHS[dp].name}, ${T("niveau {n}", {n: dL})}"><span class="wview" style="${wview(dp, dL)}"></span><span class="wgl">${A.glyphIcon(dp)}</span></button>
-     <span class="plaque" style="${at(dw.x + dw.w / 2, dw.y + 74)};--c:${PATHS[dp].c};--o:${PATHS[dp].on}">${PATHS[dp].name}<small>${T("Niveau {n}", {n: dL})}</small></span>
+     <span class="plaque pdoor" style="${at(dw.x + dw.w / 2, dw.y + 74)};--mw:${Math.round(dw.w + (VW > 500 ? 110 : 4))};--c:${PATHS[dp].c};--o:${PATHS[dp].on}">${PATHS[dp].name}<small>${T("Niveau {n}", {n: dL})}</small></span>
      <button class="calsign${done ? ' done' : ''}" style="${pct(Lh.cal.x, Lh.cal.y, Lh.cal.w, Lh.cal.h)};--c:${PATHS[t].c}" aria-label="${T("Défi du jour")} : ${PATHS[t].name}${done ? ', ' + T("réussi") : ''}"><span class="cs-top">${T("Défi du jour")}</span><b>${d.getDate()}</b><span class="cs-g">${PATHS[t].name}</span>${done ? `<i class="cs-ok">${I.check}</i>` : ''}</button>
      <button class="mailbtn" style="${pct(Lh.mail.x - 6, Lh.mail.y - 22, 68, 72)}" aria-label="${T("Quêtes et succès")}"><span class="badge" id="mailBadge" hidden></span></button>
      <div class="roofcat" style="${at(Lh.cat.x, Lh.cat.y)};width:${Lh.cat.w / VW * 100}%">${catSVG('idle', true)}</div>${CAT ? `<span class="plate roofplate" style="${at(Lh.cat.x + Lh.cat.w / 2, Lh.roof + 2)}">${CAT}</span>` : ''}<p class="bubble roof" style="${at(Lh.bubble.x, Lh.bubble.y)};max-width:${Lh.bubble.w / VW * 100}%">${homeLine()}</p><button class="sunbtn${S.seen['night'] ? '' : ' hint'}" style="${pct(Lh.sun.x - 44, Lh.sun.y - 34, 88, 92)}" aria-label="${T("Passer en mode jour ou nuit")}"><span class="sunlab">${modeLab()}</span></button>`;
@@ -3210,7 +3239,7 @@ function renderHome() {
 }
 $('#scene').addEventListener('click', e => {
   const b = e.target.closest('.winbtn');
-  if (b) { sfx.tap(); S.recent = b.dataset.p; save(); openMap(b.dataset.p); return; }
+  if (b) { sfx.tap(); S.recent = b.dataset.p; save(); if (fresh1()) { mapPid = b.dataset.p; startLevel(mapPid, 1); } else openMap(b.dataset.p); return; }
   if (e.target.closest('.calsign')) { sfx.tap(); openDefis('cal'); return; }
   if (e.target.closest('.mailbtn')) { sfx.tap(); openDefis('quetes'); return; }
   if (e.target.closest('.sunbtn')) { toggleDayNight(); return; }
@@ -3231,7 +3260,7 @@ function mapLine(pid) {
 function openMap(pid, fresh) {
   mapPid = pid; setPath(pid);
   const P = PATHS[pid], st = S.p[pid], cur = Math.min(st.lvl, MAX);
-  $('#mapTitle').innerHTML = `${P.name}<small>${T("Niveau {n}", {n: cur})}</small>`;
+  { const t = $('#mapTitle'); t.innerHTML = `<b>${P.name}</b><small>${T("Niveau {n}", {n: cur})}</small>`; t.classList.remove('two'); requestAnimationFrame(() => { const n = t.firstChild; if (n && n.getClientRects().length > 1) t.classList.add('two'); }); }
   $('#mapWallet').innerHTML = wallet(1);
   $('#combo').innerHTML = `${I.joker}<span>${T("Série")} <b>${S.combo % COMBO}/${COMBO}</b></span><i><i style="width:${(S.combo % COMBO) / COMBO * 100}%"></i></i>`;
   show('map');
@@ -3291,7 +3320,17 @@ $('#mapBack').onclick = () => { sfx.tap(); renderHome(); };
 let rzT; window.addEventListener('resize', () => { window.fitScreen(); clearTimeout(rzT); rzT = setTimeout(() => { if (!$('#map').hidden) drawMap(); if (!$('#home').hidden && $('#scene').clientWidth + 'x' + $('#scene').clientHeight !== homeSize) renderHome(); }, 150); });
 
 /* ================= PARTIE ================= */
-setInterval(() => { if (G && !G.over && !G.paused && !document.hidden && !$('#game').hidden && $('#scrim').hidden) { G.el += 0.25; } }, 250);
+/* ---------- chronomètre : il monte, ne limite rien, se met en pause dans les menus ---------- */
+const fmtT = t => { t = Math.max(0, Math.floor(t)); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = String(t % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`; };
+const IC_CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 8.500V13l3 2M9.500 2.500h5"/></svg>';
+const chrHTML = () => S.chrono === false ? '' : `<span class="chr" id="chr" aria-hidden="true" dir="ltr">${IC_CLOCK}<b>0:00</b></span>`;
+function chrShow() { const b = $('#chr b'); if (!b || !G) return; const t = fmtT(G.el); if (b.textContent !== t) b.textContent = t; }
+// record gardé par niveau, seulement sans indice ; renvoie l'ancien
+function chrRecord(pid, L, el, used) {
+  const all = S.tm || (S.tm = {}), m = all[pid] || (all[pid] = {}), old = m[L] || 0, t = Math.max(1, Math.floor(el));
+  const best = !used && (!old || t < old); if (best) m[L] = t; return { old, best: best && !!old };
+}
+setInterval(() => { if (G && !G.over && !G.paused && !document.hidden && !$('#game').hidden && $('#scrim').hidden) { G.el += 0.25; chrShow(); } }, 250);
 function hintBtn() {
   const b = $('#hintBtn');
   if (G.hl > 0) { b.className = 'hintbtn'; b.innerHTML = `${I.bulb}<span class="dots">${[0, 1, 2].map(i => `<i class="${i < G.hl ? 'on' : ''}"></i>`).join('')}</span>`; b.setAttribute('aria-label', T("Indice, {n} restants", {n: G.hl})); }
@@ -3318,7 +3357,7 @@ function toast(msg) { say(msg, 'wow', 2200); }
 function startLevel(pid, L, daily) {
   setPath(pid); if (!daily) { S.recent = pid; save(); }
   const P = PATHS[pid], hard = !daily && isHard(L), boss = !daily && isBoss(L);
-  $('#gameTitle').innerHTML = boss ? `<span class="bhead"><span class="bface" id="bossF">${A.boss(bossOfL(pid, L))}</span><span class="btx"><b>${bossName(pid, L)}</b><i class="blife" role="img" aria-label="${T("Boss de la zone")}"><i id="bossV"></i></i><small>${T("Niveau {n}", {n: L})}</small></span></span>` : daily ? `<span>${daily === true || daily === today() ? T("Défi du jour") : T("Défi du {date}", {date: fmtDate(parseD(daily), { day: 'numeric', month: 'long' })})}</span><small>${P.name}</small>` : `<span>${T("Niveau {n}", {n: L})}${hard ? ` <span class="hardtag">${I.chili}${T("Difficile")}</span>` : ''}${boss ? ` <span class="hardtag bosstag">Boss</span>` : ''}</span><small>${P.name}</small>`;
+  $('#gameTitle').innerHTML = boss ? `<span class="bhead"><span class="bface" id="bossF">${A.boss(bossOfL(pid, L))}</span><span class="btx"><b>${bossName(pid, L)}</b><i class="blife" role="img" aria-label="${T("Boss de la zone")}"><i id="bossV"></i></i><small>${T("Niveau {n}", {n: L})}${chrHTML()}</small></span></span>` : daily ? `<span>${daily === true || daily === today() ? T("Défi du jour") : T("Défi du {date}", {date: fmtDate(parseD(daily), { day: 'numeric', month: 'long' })})}</span><small>${P.name}${chrHTML()}</small>` : `<span>${T("Niveau {n}", {n: L})}${hard ? ` <span class="hardtag">${I.chili}${T("Difficile")}</span>` : ''}${boss ? ` <span class="hardtag bosstag">Boss</span>` : ''}</span><small>${P.name}${chrHTML()}</small>`;
   $('#wrap').innerHTML = ''; $('#controls').innerHTML = ''; $('#side').innerHTML = '';
   $('#stage').className = 'stage'; const gm = $('#game'); gm.className = 'view th-' + S.eq.theme + (pid === 'croises' || pid === 'fleches' || pid === 'mx' ? ' popbud' : ''); gameCosmetics(gm);
   $('#game').style.setProperty('--zc', WORLD[zid(pid, chOfL(L))].c); // le fond prend la couleur de la zone, sans décor derrière la grille
@@ -3333,7 +3372,7 @@ function startLevel(pid, L, daily) {
   const w = wipOf(pid, L, G.daily);
   if (w) {
     try {
-      G.el = w.el; G.hl = w.hl; G.used = w.used; G.err = w.er || 0; G.bonusDone = !!w.bd; G.bonusCoins = w.bc;
+      G.el = w.el; G.hl = w.hl; G.used = w.used; G.err = w.er || 0; G.bonusDone = !!w.bd; G.bonusCoins = w.bc; chrShow();
       G.mod.restore(w.st); hintBtn();
       say(T("On reprend là où tu t'étais arrêté."), 'happy', 2600);
     } catch (e) { wipClear(pid, G.daily, L); startLevel(pid, L, daily); return; }
@@ -3350,7 +3389,7 @@ $('#gameBack').onclick = () => {
   wipSave(); // on peut quitter sans rien perdre : la grille attend
   leaveGame();
 };
-function leaveGame() { const d = G && G.daily; G = null; if (d) openDefis('cal'); else openMap(mapPid || S.recent); }
+function leaveGame() { coachStop(); const d = G && G.daily; G = null; if (d) openDefis('cal'); else openMap(mapPid || S.recent); }
 $('#hintBtn').onclick = () => {
   if (!G || G.over) return;
   if (G.hl <= 0 && S.jokers <= 0) { noHintSheet(); return; }
@@ -3434,7 +3473,7 @@ function goals(force) {
   $$('#goals b').forEach(b => { for (let f = 12.5; f > 7.5 && b.scrollWidth > b.clientWidth; f -= .5) b.style.fontSize = f + 'px'; }); // textes longs (russe…) : la police s'adapte
 }
 setInterval(goals, 250);
-// deuxième étoile : aucune erreur (au Zip, on n'a pas repris le chemin à zéro)
+// deuxième étoile : aucune erreur (au chemin des nombres, on n'a pas repris le chemin à zéro)
 const IC_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500" fill="#43b26a"/><path d="M7.500 12.300l3.200 3.200 6-6.700" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const noErr = (short, pid = G && G.pid) => (pid === 'zip' ? T("Sans recommencer") : pid === 'croises' ? T("Sans rien retirer") : short ? T("Sans erreur") : T("Sans faire d'erreur"));
 const goalRows = (had, now, o) => { // now : objectifs réussis dans cette partie (fenêtre de victoire), sinon simple explication
@@ -3443,10 +3482,59 @@ const goalRows = (had, now, o) => { // now : objectifs réussis dans cette parti
   return `<ul class="objs${now === undefined ? '' : ' fin'}">${row(1, IC_GRID, T("Finis la grille"), '')}${row(2, IC_OK, noErr(false, o && o.pid), kept(2) || '')}${row(4, I.bulb, T("Sans utiliser d'indice"), kept(4) || (o && o.used ? T("{n} indice(s)", {n: o.used}) : ''))}</ul>`;
 };
 function goalSheet(next) {
-  openSheet(`<h3>${T("Trois étoiles à gagner")}</h3>${goalRows(objOf(G.pid, G.L))}<p>${T("Pas de chronomètre : prends tout ton temps.")} ${T("Chaque étoile se gagne séparément. S'il t'en manque une, rejoue le niveau : celles que tu as déjà restent à toi.")}</p><p class="bonus st">${I.star(true)} ${T("Échange tes étoiles contre des objets rares dans la boutique.")}</p><button class="btn main" id="gotIt">${next || T("C'est parti")}</button>`);
+  openSheet(`<h3>${T("Trois étoiles à gagner")}</h3>${goalRows(objOf(G.pid, G.L))}<p>${T("Aucune limite de temps : le chronomètre est là pour le plaisir.")} ${T("Chaque étoile se gagne séparément. S'il t'en manque une, rejoue le niveau : celles que tu as déjà restent à toi.")}</p><p class="bonus st">${I.star(true)} ${T("Échange tes étoiles contre des objets rares dans la boutique.")}</p><button class="btn main" id="gotIt">${next || T("C'est parti")}</button><button class="btn" id="howTo">${T("Comment jouer")}</button>`);
+  $('#howTo').onclick = () => { const f = $('#gotIt').onclick; rulesSheet(() => { goalSheet(next); $('#gotIt').onclick = f; }, G.pid); };
   $('#gotIt').onclick = () => { sfx.tap(); closeSheet(); };
 }
 $('#goals').onclick = () => { if (G && !G.over) { sfx.tap(); goalSheet(T("Continuer")); } };
+
+/* ---------- premier niveau : la patte de Biscotte montre le geste sur la vraie grille ----------
+   Rien n'est bloqué : le joueur peut faire autre chose, le guide s'efface dès qu'il a compris. */
+const PAW = '<svg viewBox="0 0 60 78" aria-hidden="true"><path d="M17 74V34C10 32 7 26 8 19 10 8 20 4 30 4s20 4 22 15c1 7-2 13-9 15v40z" fill="#f2994a" stroke="#3a2333" stroke-width="3" stroke-linejoin="round"/><path d="M18.500 56h23M18.500 66h23" stroke="#d9762b" stroke-width="4"/><path d="M22 8v8M38 8v8" stroke="#3a2333" stroke-width="2.600" stroke-linecap="round"/><path d="M30 19c5 0 9 4 9 7s-4 4-9 4-9-1-9-4 4-7 9-7z" fill="#ffd9c2"/></svg>';
+let coachT = 0, pawEl = null, pawAn = null;
+function pawOff() { if (pawAn) pawAn.cancel(); pawAn = null; if (pawEl) pawEl.remove(); pawEl = null; $$('.coachon').forEach(x => x.classList.remove('coachon')); }
+// els : un seul élément = toucher ; plusieurs = glisser de l'un à l'autre
+function pawShow(host, els) {
+  pawOff(); els = els.filter(Boolean); if (!els.length) return;
+  const H = host.getBoundingClientRect(), z = window.ZK || 1, pt = els.map(e => { const r = e.getBoundingClientRect(); return [(r.left + r.width / 2 - H.left) / z + host.scrollLeft, (r.top + r.height / 2 - H.top) / z + host.scrollTop]; });
+  pawEl = document.createElement('i'); pawEl.className = 'paw'; pawEl.innerHTML = PAW; host.appendChild(pawEl);
+  const tr = ([x, y], k = 1) => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${k})`;
+  if (els.length < 2) els[0].classList.add('coachon');
+  if (reduced()) { pawEl.style.transform = tr(pt[0]); return; }
+  if (els.length < 2) pawAn = pawEl.animate([{ transform: tr(pt[0], 1.16) }, { transform: tr(pt[0], .94), offset: .45 }, { transform: tr(pt[0], .94), offset: .58 }, { transform: tr(pt[0], 1.16) }], { duration: 1250, iterations: Infinity, easing: 'ease-in-out' });
+  else { const n = pt.length - 1, a = .16, b = .8; pawAn = pawEl.animate([{ transform: tr(pt[0], 1.16), opacity: 0, offset: 0 }, { transform: tr(pt[0], 1.16), opacity: 1, offset: .08 }, ...pt.map((q, i) => ({ transform: tr(q, .96), opacity: 1, offset: a + (b - a) * i / n })), { transform: tr(pt[n], 1.16), opacity: 1, offset: .9 }, { transform: tr(pt[n], 1.16), opacity: 0, offset: 1 }], { duration: 1300 + 260 * n, iterations: Infinity }); }
+}
+const seen1 = e => e && e.offsetParent && e.getBoundingClientRect().width > 0;
+function coachStop() { clearInterval(coachT); coachT = 0; pawOff(); const gm = $('#game'); gm.classList.remove('coach'); }
+function coachStart(pid) {
+  const mine = G; let key = '', txt = '', last = 0, box = '';
+  coachStop(); if (!mine.mod.coach) return;
+  $('#game').classList.add('coach');
+  const tick = () => {
+    if (G !== mine || $('#game').hidden) { coachStop(); return; }
+    if (!$('#scrim').hidden) return;
+    const c = mine.over ? { end: '' } : mine.mod.coach();
+    if (c.end !== undefined) {
+      coachStop(); S.seen['co-' + pid] = 1; const k = { croises: 'cw-list2', mx: 'mx-intro', fleches: 'fl-intro' }[pid]; if (k) S.seen[k] = 1; save();
+      if (c.end) say(c.end, 'happy', 6500); return;
+    }
+    const e = c.els.filter(Boolean), r = e.length ? e[0].getBoundingClientRect() : { left: 0, top: 0 }, bx = [r.left, r.top, e.length].map(Math.round).join();
+    if (c.k !== key || bx !== box || (e.length === 1 && !e[0].classList.contains('coachon'))) { box = bx; pawShow($('#game'), e); }
+    const b = $('.bud-txt');
+    if (c.k !== key || (b && b.textContent !== txt && Date.now() - last > 3200)) { key = c.k; txt = c.say; last = Date.now(); say(txt, 'wow', 6e5); }
+    else if (b && b.textContent === txt) last = Date.now();
+  };
+  tick(); coachT = setInterval(tick, 220);
+}
+const RULES = {
+  sudoku: () => T("Chaque ligne, colonne et bloc contient 1 à {n}.", { n: 9 }), meles: () => T("Retrouve tous les mots de la liste. Glisse le doigt de la première à la dernière lettre."),
+  mx: () => INTROS['mx-intro'][1], fleches: () => INTROS['fl-intro'][1], croises: () => INTROS['cw-list2'][1], zip: () => T("Relie les nombres dans l'ordre, en passant par toutes les cases."),
+};
+function rulesSheet(back, only) {
+  sfx.tap();
+  openSheet(`<h3>${T("Comment jouer")}</h3><div class="rulz">${(only ? [only] : ['sudoku', 'meles', 'mx', 'fleches', 'croises', 'zip']).map(k => `<div style="--c:${PATHS[k].c}"><i>${A.glyphIcon(k)}</i><p><b>${PATHS[k].name}</b>${RULES[k]()}</p></div>`).join('')}</div><button class="btn main" id="backL">${back ? T("Retour") : T("Continuer")}</button>`, 'legal');
+  $('#backL').onclick = () => { sfx.tap(); back ? back() : closeSheet(); }; $('#sheet').scrollTop = 0;
+}
 
 /* ---------- présentation des obstacles ---------- */
 const INTROS = {
@@ -3478,6 +3566,7 @@ function bossRules(p) {
   return [T("Grille de {w} × {h}", {w: p.n, h: p.n}), T("Seulement {n} nombres", {n: p.K}), T("{n} murs", {n: p.walls.length}), p.holes.length ? T("{n} caisses", {n: p.holes.length}) : ''].filter(Boolean);
 }
 function introCheck(p, pid, L, daily) {
+  if (!daily && L === 1 && S.p[pid].lvl === 1 && !S.seen['co-' + pid]) { const mine = G; setTimeout(() => { if (G === mine) coachStart(pid); }, 450); return; }
   const keys = daily ? [] : ['st-how'], boss = p.boss && !daily;
   if (p.type === 'croises') { if (!boss) keys.push('cw-list2'); if (p.keys.length) keys.push('cw-keys'); }
   if (p.type === 'mx') { if (!boss) keys.push('mx-intro'); if (!boss && L >= 6 && p.gives.length < p.slots.length / 3) keys.push('fl-less'); if (p.myst.length) keys.push('cw-myst'); }
@@ -3504,9 +3593,49 @@ function introCheck(p, pid, L, daily) {
   }, 250);
 }
 
+/* ---------- aide, partage, note, message ---------- */
+const VERSION = '1.0.6', FB_URL = 'https://script.google.com/macros/s/AKfycbwjv1YIdp_M2WaJVDIMz8FMQVXct2SqGAaZ-nRxiypgYrni-in6ciFAR367Mp7wxhU9/exec', PLAY = 'https://play.google.com/store/apps/details?id=fr.caltio.carreau', SHARE_URL = 'https://jumjamz.github.io/carreau/app/';
+const NAT = () => (CAP && CAP.Reglages) || null;
+const rateDue = () => { const r = S.rate || {}; return !!NAT() && !r.stop && (r.n || 0) < 3 && (S.stats.win || 0) >= (r.w || 6) && (S.stats.t || 0) >= 420 && (!r.d || Date.now() - r.d > 30 * 864e5); };
+const openStore = () => { S.rate = { ...(S.rate || {}), stop: 1 }; save(); try { NAT().noter().catch(() => {}); } catch (e) {} };
+function rateSheet(go) {
+  S.rate = { n: ((S.rate || {}).n || 0) + 1, d: Date.now(), w: (S.stats.win || 0) + 25 }; save();
+  const end = () => { sfx.tap(); closeSheet(); go(); };
+  openSheet(`${catSVG('idle')}<h3>${T("Une petite note ?")}</h3><p>${T("Si tu as envie, dis sur Google Play ce que tu penses de Carreau. C'est toi qui choisis, ça ne change rien à ta partie.")}</p><button class="btn main" id="rtYes">${T("Noter sur Google Play")}</button><button class="btn" id="rtNo">${T("Pas maintenant")}</button><button class="link plain" id="rtStop">${T("Ne plus me demander")}</button>`, 'cat-top');
+  $('#rtYes').onclick = () => { end(); openStore(); }; $('#rtNo').onclick = end; $('#rtStop').onclick = () => { S.rate.stop = 1; save(); end(); };
+}
+async function shareGame() {
+  sfx.tap(); const text = T("Je joue à Carreau : sudoku, mots croisés, mots mêlés… et sans pub. Viens essayer !");
+  if (NAT()) { try { await NAT().partager({ texte: text + ' ' + SHARE_URL }); } catch (e) {} return; }
+  if (navigator.share) { try { await navigator.share({ title: 'Carreau', text, url: SHARE_URL }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(text + ' ' + SHARE_URL); pill(T("Lien copié")); } catch (e) {}
+}
+function pill(t, ms = 2400) { const o = $('.pillmsg'); if (o) o.remove(); const b = document.createElement('div'); b.className = 'pillmsg'; b.setAttribute('role', 'status'); b.textContent = t; document.body.appendChild(b); setTimeout(() => b.remove(), ms); }
+// message envoyé directement depuis le jeu : ni nom, ni adresse
+const device = () => { const u = navigator.userAgent, m = u.match(/Android ([\d.]+); ([^;)]+?)(?: Build|\)|; wv)/); return m ? `${m[2]}, Android ${m[1]}` : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'web'; };
+function writeSheet() {
+  sfx.tap(); const d = S.draft || (S.draft = { k: 'bug', t: '' }), KD = [['bug', T("Un bug")], ['idee', T("Une idée")], ['avis', T("Un avis")]];
+  openSheet(`<h3>${T("Nous écrire")}</h3><div class="seg wr" id="wrK" role="radiogroup" aria-label="${T("Nous écrire")}">${KD.map(([k, l]) => `<button role="radio" aria-checked="${d.k === k}" data-k="${k}">${l}</button>`).join('')}</div>
+    <textarea id="wrT" maxlength="1500" rows="6" placeholder="${T("Raconte-nous…")}" aria-label="${T("Ton message")}"></textarea><p class="wrn">${T("Le message part sans ton nom ni ton adresse, avec la version du jeu, la langue, le niveau en cours et le modèle de l'appareil. N'écris rien de personnel.")}</p><p class="wrs" id="wrS" role="status" hidden></p>
+    <button class="btn main" id="wrGo">${T("Envoyer")}</button><button class="btn" id="backL">${T("Retour")}</button>`, 'legal');
+  const ta = $('#wrT'), go = $('#wrGo'), st = $('#wrS'); ta.value = d.t; go.disabled = d.t.trim().length < 5;
+  ta.oninput = () => { d.t = ta.value; save(); go.disabled = d.t.trim().length < 5; st.hidden = true; };
+  $('#wrK').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; d.k = b.dataset.k; save(); sfx.tap(); $$('#wrK button').forEach(x => x.setAttribute('aria-checked', x === b)); };
+  $('#backL').onclick = () => { sfx.tap(); openSettings(); };
+  go.onclick = async () => {
+    sfx.tap(); go.disabled = true; go.textContent = T("Envoi…"); st.hidden = true; const mine = go; let ok = false;
+    const ct = new AbortController(), to = setTimeout(() => ct.abort(), 15000);
+    try { const r = await fetch(FB_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ct.signal, body: JSON.stringify({ type: d.k, message: d.t.trim(), version: VERSION, langue: LANG, jeu: S.recent + ' ' + (S.p[S.recent] || {}).lvl, appareil: device() }) }); ok = (await r.json()).ok === true; } catch (e) {}
+    clearTimeout(to); if (ok) { S.draft = null; save(); }
+    if ($('#wrGo') !== mine) { if (ok) pill(T("Merci ! Ton message est bien arrivé.")); return; }
+    if (ok) { sfx.good(); openSheet(`${catSVG('happy')}<h3>${T("Merci ! Ton message est bien arrivé.")}</h3><button class="btn main" id="okS">${T("Continuer")}</button>`, 'cat-top'); $('#okS').onclick = () => { sfx.tap(); closeSheet(); }; return; }
+    sfx.bad(); go.disabled = false; go.textContent = T("Envoyer"); st.hidden = false; st.textContent = T("Le message n'est pas parti. Vérifie ta connexion : ton texte est gardé.");
+  };
+}
+
 /* ---------- victoire / échec ---------- */
 function won() {
-  if (G.over) return; G.over = true;
+  if (G.over) return; G.over = true; coachStop(); if (!G.daily) { S.seen['co-' + G.pid] = 1; }
   const { pid, L, puz, el, used, daily } = G, st = S.p[pid];
   wipClear(pid, daily, L);
   const mask = 1 | (G.err ? 0 : 2) | (used === 0 ? 4 : 0), had = daily ? 0 : objOf(pid, L), full = !daily && (had | mask) === 7 && had !== 7;
@@ -3523,16 +3652,18 @@ function won() {
     if (first) { st.lvl = L + 1; if (L % CH === 0) { chestCoins = 150 + 5 * Math.min(50, chOfL(L)); if (L % (CH * SPAN) === 0) worldBonus = 1000; if (L === MAX) worldBonus = 5000; roomDone = zoneName(pid, L / CH - 1); } }
     S.combo++; if (S.combo % COMBO === 0) { S.jokers++; jokerWon = true; }
   }
+  const rec = daily ? { old: 0, best: false } : chrRecord(pid, L, el, used); chrShow();
   inc('win'); inc('win_' + pid); if (full) inc('perfect'); if (used === 0) inc('nohint'); if (puz.boss) inc('boss'); if (puz.hard) inc('hard'); if (daily) inc('daily');
   qAdd('win'); qAdd('stars', won3); qAdd('perfect', full ? 1 : 0); qAdd('nohint', used === 0 ? 1 : 0); qAdd('type_' + pid); if (daily) qAdd('daily'); if (puz.hard) qAdd('hard'); if (puz.boss) qAdd('boss');
   const away = daysAway(), back = away >= 2 ? 20 : 0;
   S.coins += coins + chestCoins + worldBonus + weekBonus + back + (G.bonusCoins || 0);
+  S.stats.t = (S.stats.t || 0) + Math.min(1800, Math.round(el));
   touchStreak(); S.stats.streakMax = Math.max(S.stats.streakMax || 0, S.streak); S.lastPlay = today(); save(); setIcon(); scheduleNotifs();
   $('#game').classList.add('solved');
   if (puz.boss && !daily && $('#bossF')) { $('#bossV').style.width = 0; $('#bossF').innerHTML = A.boss(bossOfL(pid, L), { flee: true }); $('#bossF').className = 'bface parti'; }
   say(T(pickOne(['Joli coup.', "Tu m'impressionnes."])), 'happy', 4000);
   sfx.win(); buzz([30, 40, 60]); if ((puz.boss && !daily) || full) confetti();
-  const mine = G; setTimeout(() => { if (G && G !== mine) return; winSheet({ pid, L, n, mask, had, won3, el, coins, chestCoins, jokerWon, roomDone, daily, weekBonus, worldBonus, first, back, away, used }); }, 900);
+  const mine = G; setTimeout(() => { if (G && G !== mine) return; winSheet({ pid, L, n, mask, had, won3, el, coins, chestCoins, jokerWon, roomDone, daily, weekBonus, worldBonus, first, back, away, used, rec }); }, 900);
 }
 function countUp(el, to) { if (reduced()) { el.textContent = to; return; } let v = 0; const step = Math.max(1, Math.ceil(to / 24)); const t = setInterval(() => { v = Math.min(to, v + step); el.textContent = '+' + v; if (v % 3 === 0) tone(1200 + v * 4, .03, 'square', .012); if (v >= to) clearInterval(t); }, 40); }
 function winSheet(o) {
@@ -3541,6 +3672,7 @@ function winSheet(o) {
   openSheet(`<div class="wintop"><div class="bigtile">${tileArt(o.L, P.c)}</div><span class="wincat">${catSVG('happy')}</span></div>
     <h3>${o.daily ? T("Défi du jour réussi") : T("Niveau {n} réussi", {n: o.L})}</h3>
     ${o.daily ? `<p class="meta">${o.used ? T("{n} indice(s)", {n: o.used}) : T("Sans indice")}</p>` : goalRows(o.had, o.mask, o)}
+    <div class="tmrow${o.rec.best ? ' best' : ''}">${IC_CLOCK}<span>${T("Temps")}</span><b dir="ltr">${fmtT(o.el)}</b>${o.rec.best ? `<em>${T("Nouveau record !")}</em>` : o.rec.old ? `<small>${T("Ton record : {t}", {t: fmtT(o.rec.old)})}</small>` : ''}</div>
     <div class="gainrow"><div class="gain">${I.tess}<b id="gainN">+0</b><span>${T("tesselles")}</span></div>${o.won3 ? `<div class="gain st">${I.star(true)}<b>+${o.won3}</b></div>` : ''}${MONETIZE && o.coins > 0 ? `<button class="adbtn" id="dbl"><span class="tvic">▶</span>×2 avec une pub</button>` : ''}</div>
     ${o.chestCoins ? `<div class="fleebox"><span>${A.boss(bossOfL(o.pid, o.L), { flee: true })}</span><p>${T("{name} s'enfuit et lâche la clé !", {name: bossName(o.pid, o.L)})}</p></div>` : ''}
     ${o.back ? `<p class="bonus">${o.away >= 10 ? T("Biscotte défait sa valise !") : T("Biscotte retrouve le sourire !")} ${T("Cadeau de retour : +{n} tesselles", {n: o.back})}</p>` : ''}
@@ -3558,7 +3690,7 @@ function winSheet(o) {
   if (o.chestCoins) setTimeout(() => { const c = $('.chestbox .chest'); if (!c) return; c.classList.add('open'); sfx.coin(); confetti(24); }, 900);
   const dbl = $('#dbl');
   if (dbl) dbl.onclick = () => Ads.show('reward', ok => { if (!ok) return; S.coins += o.coins; save(); dbl.disabled = true; dbl.textContent = 'Doublé !'; $('#gainN').textContent = '+' + o.coins * 2; sfx.coin(); confetti(18); });
-  const after = go => { if (MONETIZE && Ads.interstitialDue(o)) Ads.show('inter', go); else go(); };
+  const after = go => { if (MONETIZE && Ads.interstitialDue(o)) Ads.show('inter', go); else if (rateDue()) rateSheet(go); else go(); };
   if (next) $('#goNext').onclick = () => { closeSheet(); after(() => startLevel(o.pid, o.L + 1)); };
   if ($('#goRe')) $('#goRe').onclick = () => { closeSheet(); after(() => startLevel(o.pid, o.L)); };
   $('#goMap').onclick = () => { closeSheet(); G = null; after(() => { if (o.daily) openDefis('cal'); else openMap(o.pid, o.first ? o.L : 0); }); };
@@ -3580,7 +3712,7 @@ function failed(reason) {
 }
 
 /* ---------- feuilles ---------- */
-function openSheet(html, cls = '') { const sh = $('#sheet'); sh.className = 'sheet ' + cls; sh.innerHTML = html; $('#scrim').hidden = false; }
+function openSheet(html, cls = '') { { const o = $('.pillmsg'); if (o) o.remove(); } const sh = $('#sheet'); sh.className = 'sheet ' + cls; sh.innerHTML = html; $('#scrim').hidden = false; }
 function closeSheet() { $('#scrim').hidden = true; }
 $('#scrim').addEventListener('click', e => { if (e.target.id === 'scrim' && !(G && G.over) ) closeSheet(); });
 function openSettings() {
@@ -3591,17 +3723,20 @@ function openSettings() {
     <div class="setrow"><span>${T("Langue")}</span><select id="selLang" class="langsel" aria-label="Langue">${Object.entries(LANGS).map(([k, n]) => `<option value="${k}"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
     ${GLANG !== LANG ? `<p class="langnote">${T('Les grilles de mots sont en {lang}.', { lang: LANGS[GLANG] })}</p>` : ''}
     <div class="setrow"><span>${T("Apparence")}</span><div class="seg" id="segMode" role="radiogroup" aria-label="${T("Apparence")}">${seg}</div></div>
-    ${sw('swSound', S.sound, T("Sons"))}${sw('swVib', S.vib, T("Vibrations"))}
-    ${CAP ? sw('swNotif', S.notif.on && S.notif.ok !== false, T("Rappels de Biscotte"), T("Un petit mot chaque jour, de plus en plus insistant si tu disparais")) : ''}
+    ${sw('swSound', S.sound, T("Sons"))}${sw('swVib', S.vib, T("Vibrations"))}${sw('swChr', S.chrono !== false, T("Chronomètre"), T("Affiché pendant la partie, sans limite de temps"))}
+    ${CAP ? sw('swNotif', S.notif.on && S.notif.ok !== false, T("Rappels de Biscotte"), T("Un petit mot, seulement les jours où tu ne joues pas")) : ''}
     <div class="setrow" ${CAP && S.notif.on && S.notif.ok !== false ? '' : 'hidden'} id="hourRow"><span>${T("Heure du rappel")}</span><div class="seg" id="segHour" role="radiogroup" aria-label="${T("Heure du rappel")}">${hours}</div></div>
     <div class="nden" id="nDen" hidden><p>${T("Les notifications de Carreau sont coupées dans ton téléphone.")}</p><button class="btn small main" id="nOpen">${T("Ouvrir les réglages")}</button></div>
+    <div class="helps">${[['hpHow', T("Comment jouer"), '<path d="M9.200 9.300a2.900 2.900 0 115 2c-1 .9-2.100 1.300-2.100 2.900M12.100 17.600v.1"/>'], ...(FB_URL ? [['hpWrite', T("Nous écrire"), '<path d="M4.500 6h15v10.500h-8L7 20v-3.500H4.500z"/>']] : []), ['hpShare', T("Partager le jeu"), '<path d="M12 15V4M8 7.500L12 3.800l4 3.700M6 12v7.500h12V12"/>'], ...(NAT() ? [['hpRate', T("Noter le jeu"), '<path d="M12 4.200l2.400 4.900 5.300.8-3.900 3.800.9 5.300-4.700-2.500L7.300 19l.9-5.300-3.900-3.800 5.300-.8z"/>']] : [])].map(([i, l, d]) => `<button id="${i}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg><span>${l}</span></button>`).join('')}</div>
     <div class="setlinks">${CAP ? `<button class="link" id="seeNotifs">${T("Aperçu des rappels")}</button>` : ''}<button class="link" id="seeMoods">${T("Les humeurs de Biscotte")}</button></div>
     ${MONETIZE ? `<div class="setrow"><span>Publicités<small>${S.noAds ? 'Retirées, merci pour ton soutien !' : 'Une courte pub tous les 3 niveaux, à partir du niveau 8'}</small></span>${S.noAds ? '' : '<button class="link" id="goNoAds">Retirer</button>'}</div>` : ''}
+    <div class="setlinks legal"><button class="link" id="seePriv">${T("Confidentialité")}</button><button class="link" id="seeCred">${T("Crédits et licences")}</button></div>
     <button class="danger" id="reset">${T("Effacer ma progression")}</button><button class="btn" id="closeSet">${T("Fermer")}</button>`);
   $('#selLang').onchange = e => { try { localStorage.setItem('carreau.lang', e.target.value); } catch (er) {} S.lang = e.target.value; save(); location.reload(); };
   $('#segMode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; S.mode = b.dataset.m; save(); applyMode(); sfx.tap(); $$('#segMode button').forEach(x => x.setAttribute('aria-checked', x === b)); };
   $('#segHour').onclick = e => { const b = e.target.closest('[data-h]'); if (!b) return; S.notif.hour = +b.dataset.h; save(); scheduleNotifs(); sfx.tap(); $$('#segHour button').forEach(x => x.setAttribute('aria-checked', x === b)); };
   $('#swSound').onclick = e => { S.sound = !S.sound; e.currentTarget.setAttribute('aria-checked', S.sound); save(); sfx.tap(); };
+  $('#swChr').onclick = e => { S.chrono = S.chrono === false; e.currentTarget.setAttribute('aria-checked', S.chrono); save(); sfx.tap(); };
   $('#swVib').onclick = e => { S.vib = !S.vib; e.currentTarget.setAttribute('aria-checked', S.vib); save(); buzz(20); };
   if (CAP) {
     const sw = $('#swNotif'), show = v => { sw.setAttribute('aria-checked', v); $('#hourRow').hidden = !v; };
@@ -3618,7 +3753,7 @@ function openSettings() {
     $('#nOpen').onclick = async () => { sfx.tap(); if (sw.dataset.busy) return; sw.dataset.busy = 1; finish(await openPhoneNotifs()); };
     $('#seeNotifs').onclick = notifPreview; notifOk().then(ok => { if (ok !== S.notif.ok && S.askedN) syncNotifs(); });
   }
-  $('#seeMoods').onclick = moodPreview;
+  $('#seeMoods').onclick = moodPreview; $('#seePriv').onclick = privacySheet; $('#hpHow').onclick = () => rulesSheet(openSettings); $('#hpShare').onclick = shareGame; if ($('#hpWrite')) $('#hpWrite').onclick = writeSheet; if ($('#hpRate')) $('#hpRate').onclick = () => { sfx.tap(); openStore(); }; $('#seeCred').onclick = creditsSheet;
   if ($('#goNoAds')) $('#goNoAds').onclick = () => buy(SHOP.find(x => x.id === 'noads'), () => {});
   let armed = false;
   $('#reset').onclick = e => {
@@ -3628,6 +3763,31 @@ function openSettings() {
   $('#closeSet').onclick = closeSheet;
 }
 $('#openSettings').onclick = () => { sfx.tap(); openSettings(); };
+const SITE = 'https://jumjamz.github.io/carreau/', MAIL = 'caltio.app@gmail.com';
+const legalBack = () => { $('#backL').onclick = () => { sfx.tap(); openSettings(); }; $('#sheet').scrollTop = 0; };
+function privacySheet() {
+  sfx.tap();
+  openSheet(`<h3>${T("Confidentialité")}</h3><div class="legaltxt"><p>${T("Carreau ne collecte rien pendant que tu joues : pas de compte, pas de publicité, pas de traceur.")}</p>
+    <p>${CAP ? T("Ta progression reste sur ton appareil. Si la sauvegarde d'Android est activée, une copie peut être gardée dans ton propre compte Google.") : T("Ta progression reste dans ton navigateur. Le site est hébergé par GitHub, qui peut enregistrer ton adresse IP pour la sécurité du service.")}</p>
+    ${CAP ? `<p>${T("Les rappels sont programmés sur ton appareil. Tu peux les couper quand tu veux.")}</p>` : ''}
+    ${FB_URL ? `<p>${T("Si tu nous écris depuis le jeu, ton message nous arrive par les services de Google, sans ton nom ni ton adresse. Nous le gardons un an au plus.")}</p>` : ''}
+    <p><b>${T("Contact")}</b><br><span dir="ltr">${MAIL}</span></p></div>
+    <a class="link" href="${SITE}confidentialite.html" target="_blank" rel="noopener">${T("Politique complète")}</a><button class="btn" id="backL">${T("Retour")}</button>`, 'legal'); legalBack();
+}
+function creditsSheet() {
+  sfx.tap(); const bl = (t, x) => `<p><b>${t}</b><br><span dir="ltr">${x}</span></p>`;
+  openSheet(`<h3>${T("Crédits et licences")}</h3><div class="legaltxt">${bl(T("Jeu édité par"), 'Caltio, France')}${bl(T("Contact"), MAIL)}
+    ${CAP ? '' : bl(T("Hébergeur du site"), 'GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA')}
+    ${bl(T("Polices"), 'Bricolage Grotesque, Nunito Sans, Barlow Condensed (SIL OFL 1.1)')}
+    ${bl(T("Listes de mots"), 'wordfreq, Robyn Speer (CC BY-SA 4.0): SUBTLEX (Brysbaert et al.), OpenSubtitles, Wikipedia, Google Books Ngram Viewer, Leeds Internet Corpus, ParaCrawl. an-array-of-french-words, Zeke Sikelianos (MIT)')}
+    ${bl(T("Logiciels"), 'Capacitor, Drifty Co. (MIT). AndroidX (Apache 2.0)')}</div>
+    <button class="link" id="fullLic">${T("Textes complets des licences")}</button><button class="btn" id="backL">${T("Retour")}</button>`, 'legal'); legalBack();
+  $('#fullLic').onclick = async () => {
+    sfx.tap(); let t = ''; try { t = await (await fetch('licences.txt')).text(); } catch (e) {}
+    if (!t) { window.open(SITE + 'licences.txt', '_blank', 'noopener'); return; }
+    openSheet(`<h3>${T("Textes complets des licences")}</h3><pre class="lictxt" dir="ltr"></pre><button class="btn" id="backL">${T("Retour")}</button>`, 'legal'); $('.lictxt').textContent = t; $('#sheet').scrollTop = 0; $('#backL').onclick = creditsSheet;
+  };
+}
 function notifPreview() {
   const icon = `<img alt="" src="data:image/svg+xml,${encodeURIComponent(A.appIcon(catOpts('idle')))}">`;
   const when = d => d === 1 ? T("demain, {h}", {h: fmtHour(S.notif.hour)}) : T("dans {n} jours", {n: d});
@@ -3671,7 +3831,7 @@ const ACH = [
   { id: 'boss', t: T("Chasseur de voleurs"), d: T("Boss battus"), k: 'boss', tiers: [1, 5, 20, 50, 150, 500], r: [{ coins: 80 }, { coins: 200 }, { item: 'neck:medaille' }, { jokers: 3 }, { coins: 2000 }, { coins: 10000 }] },
   { id: 'perfect', t: T("Perfectionniste"), d: T("Niveaux à 3 étoiles"), k: 'perfect', tiers: [10, 50, 200, 500], r: [{ coins: 50 }, { coins: 150 }, { jokers: 1 }, { coins: 600 }] },
   { id: 'daily', t: T("Fidèle au rendez-vous"), d: T("Défis du jour réussis"), k: 'daily', tiers: [1, 7, 30, 100], r: [{ coins: 40 }, { coins: 120 }, { jokers: 2 }, { coins: 800 }] },
-  { id: 'streak', t: T("Jamais sans ma grille"), d: T("Jours de suite"), k: 'streakMax', tiers: [3, 7, 30, 100], r: [{ coins: 40 }, { coins: 100 }, { jokers: 2 }, { coins: 1000 }] },
+  { id: 'streak', t: T("Jamais sans ma grille"), d: T("Jours joués"), k: 'streakMax', tiers: [3, 7, 30, 100], r: [{ coins: 40 }, { coins: 100 }, { jokers: 2 }, { coins: 1000 }] },
   ...ORDER.map(pid => ({ id: 'w_' + pid, t: T({ sudoku: 'As du sudoku', meles: 'Œil de lynx', croises: 'Maître des cases', mx: 'Cruciverbiste', fleches: "Flèche d'or", zip: "Fil d'Ariane" }[pid]), d: T("Grilles réussies : {game}", {game: PATHS[pid].name}), k: 'win_' + pid, tiers: [10, 50, 200], r: [{ coins: 50 }, { coins: 150 }, { coins: 400 }], c: PATHS[pid].c })),
   { id: 'nohint', t: T("Sans filet"), d: T("Niveaux sans indice"), k: 'nohint', tiers: [10, 100, 500], r: [{ coins: 50 }, { coins: 200 }, { jokers: 2 }] },
   { id: 'bonus', t: T("Fin limier"), d: T("Mots bonus trouvés"), k: 'bonus', tiers: [1, 10, 50], r: [{ coins: 30 }, { coins: 100 }, { coins: 300 }] },
@@ -3993,12 +4153,12 @@ if (!MONETIZE) {
     { id: 'jokerT3', tab: 'bonus', name: T("3 jokers"), desc: T("Le paquet malin."), coins: 1350, give: { jokers: 3 }, tag: T("-10 %") },
     { id: 'jokerT10', tab: 'bonus', name: T("10 jokers"), desc: T("La réserve des grands joueurs."), coins: 4000, give: { jokers: 10 }, tag: T("-20 %") }, ...keep);
 }
-const TABS = [['etoiles', T('Étoiles')], ['bonus', T('Jokers')], ['chat', T('Biscotte')], ['maison', T('Carreaux')], ['grilles', T('Grilles')], ['sudoku', 'Sudoku'], ['mots', T('Jeux de mots')], ['zip', 'Zip']];
+const TABS = [['etoiles', T('Étoiles')], ['bonus', T('Jokers')], ['chat', T('Biscotte')], ['maison', T('Carreaux')], ['grilles', T('Grilles')], ['sudoku', 'Sudoku'], ['mots', T('Jeux de mots')], ['zip', T("Chemin des nombres")]];
 let shopTab = 'bonus', shopFrom = 'home';
 const owns = it => !it.slot || (it.coins === 0 && !it.eur && !it.ach && !it.stars) || S.owned.includes(it.id);
 const equipped = it => it.slot && S.eq[it.slot] === it.id.split(':')[1];
 const eur = v => v.toFixed(2).replace('.', ',') + ' €';
-// traits du Zip : couleur, dégradé, pointillés
+// traits du chemin : couleur, dégradé, pointillés
 const TRAIL = {
   pointille: { dash: '.02 .2', w: .26 }, tirets: { dash: '.32 .2', w: .36 },
   rouge: { c: '#e23d4f' },
@@ -4025,7 +4185,7 @@ const TRAIL = {
   neonrose: { neon: '#ff3fa4' }, neonvert: { neon: '#39ff88' }, neonbleu: { neon: '#3fd2ff' },
 };
 const TRAIL_DEFS = (id, x1, y1, x2, y2) => Object.entries(TRAIL).filter(([, t]) => t.grad).map(([k, t]) => `<linearGradient id="${id + k}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${t.grad.map((c, i) => `<stop offset="${i / (t.grad.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`).join('');
-// chemins décorés du Zip (dessinés en unités de case)
+// chemins décorés (dessinés en unités de case)
 const CREATURE = { etoiles: 1, ruban: 1, laine: 1, perles: 1, pattes: 1, chenille: 1 };
 const BEADS = ['#ff6fb1', '#f5b800', '#2ec4a0', '#3fa9f5', '#a993ee', '#ff7a5c'];
 function drawTrail(pts, tr, gid = 'zg') {
@@ -4046,7 +4206,7 @@ function drawTrail(pts, tr, gid = 'zg') {
   const stroke = ts.grad ? `url(#${gid}${tr})` : ts.c || 'var(--pc)';
   return `<polyline points="${P}" fill="none" style="stroke:${stroke}" stroke-width="${ts.w || .42}" ${ts.dash ? `stroke-dasharray="${ts.dash}"` : ''} stroke-linecap="round" stroke-linejoin="round"/>`;
 }
-// pastilles des nombres du Zip
+// pastilles des nombres
 const PIN_COL = { crouge: '#e23d4f', corange: '#f28c28', csoleil: '#f5b800', cprairie: '#43b244', cmenthe: '#2ec4a0', cciel: '#3fa9f5', croi: '#3352d9', cviolet: '#8a4fd8', crose: '#ff6fb1', cchocolat: '#7a4b2e', cnoir: '#2e1d28' };
 const shine = (x, y, rx, ry, a = -30) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".45" transform="rotate(${a} ${x} ${y})"/>`;
 const STAR = 'M20 4.5l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L20 28.1l-9.3 4.9 1.8-10.3L5 15.4l10.4-1.5z';
@@ -4094,8 +4254,8 @@ function renderShop() {
   $('#shopWallet').innerHTML = `<span class="pill sp">${I.star(true)}<b>${starBank()}</b></span><span class="pill">${I.tess}<b>${S.coins}</b></span><span class="pill">${I.joker}<b>${S.jokers}</b></span>`;
   $('#tabs').innerHTML = TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === shopTab}" data-t="${k}">${l}</button>`).join('');
   { const tb = $('#tabs'), sel = $('#tabs [aria-selected=true]'); if (tb && sel) tb.scrollLeft = Math.max(0, sel.offsetLeft - tb.offsetLeft - 40); }
-  $('#shopCat').innerHTML = shopTab === 'chat' ? `<span>${catSVG('happy')}</span><p>${T("Biscotte essaie tout. Touche un article pour l'acheter ou le porter.")}</p>` : shopTab === 'etoiles' ? `<span>${catSVG('wow')}</span><p>${T("Trois étoiles par niveau : finir la grille, sans erreur, et sans indice. Ici, elles s'échangent contre des objets introuvables ailleurs.")}</p>` : shopTab === 'bonus' ? `<span>${catSVG('wow')}</span><p>${MONETIZE ? '' : T("Les jokers s'achètent avec tes tesselles.") + ' '}${T("Enchaîne {max} victoires et je t'offre un joker.", {max: COMBO})}</p>` : `<span>${catSVG('idle')}</span><p>${{ grilles: T("Les couleurs choisies habillent toutes tes grilles."), sudoku: T("Ces articles changent l'allure de tes grilles de sudoku."), mots: T("Ces articles décorent les mots mêlés, croisés et fléchés."), zip: T("Change le chemin que tu traces et les nombres à relier dans le Zip.") }[shopTab] || T("Chaque niveau gagné pose un carreau sur ton chemin, dans tous les mondes. Choisis ici le motif de ces carreaux.")}</p>`;
-  const GRP = { stx2: T("Gagnés avec tes étoiles"), stx: T("À échanger"), stc: T("Pour Biscotte"), stg: T("Pour tes grilles"), fur: T("Pelages"), head: T("Chapeaux"), face: T("Lunettes et masques"), neck: T("Autour du cou"), theme: T("Couleurs des grilles"), tc: T("Couleurs du chemin Zip"), tg: T("Dégradés du chemin Zip"), td: T("Chemins Zip décorés"), pc: T("Couleurs des nombres Zip"), pd: T("Nombres Zip décorés"), sdink: T("Couleur de tes chiffres"), sdhl: T("Couleur de la case choisie"), surl: T("Surligneurs des mots mêlés"), ccblk: T("Cases noires des mots croisés"), flq: T("Cases définitions des mots fléchés"), wink: T("Encre des mots croisés et fléchés") };
+  $('#shopCat').innerHTML = shopTab === 'chat' ? `<span>${catSVG('happy')}</span><p>${T("Biscotte essaie tout. Touche un article pour l'acheter ou le porter.")}</p>` : shopTab === 'etoiles' ? `<span>${catSVG('wow')}</span><p>${T("Trois étoiles par niveau : finir la grille, sans erreur, et sans indice. Ici, elles s'échangent contre des objets introuvables ailleurs.")}</p>` : shopTab === 'bonus' ? `<span>${catSVG('wow')}</span><p>${MONETIZE ? '' : T("Les jokers s'achètent avec tes tesselles.") + ' '}${T("Enchaîne {max} victoires et je t'offre un joker.", {max: COMBO})}</p>` : `<span>${catSVG('idle')}</span><p>${{ grilles: T("Les couleurs choisies habillent toutes tes grilles."), sudoku: T("Ces articles changent l'allure de tes grilles de sudoku."), mots: T("Ces articles décorent les mots mêlés, croisés et fléchés."), zip: T("Change le chemin que tu traces et les nombres à relier.") }[shopTab] || T("Chaque niveau gagné pose un carreau sur ton chemin, dans tous les mondes. Choisis ici le motif de ces carreaux.")}</p>`;
+  const GRP = { stx2: T("Gagnés avec tes étoiles"), stx: T("À échanger"), stc: T("Pour Biscotte"), stg: T("Pour tes grilles"), fur: T("Pelages"), head: T("Chapeaux"), face: T("Lunettes et masques"), neck: T("Autour du cou"), theme: T("Couleurs des grilles"), tc: T("Couleurs du chemin"), tg: T("Dégradés du chemin"), td: T("Chemins décorés"), pc: T("Couleurs des nombres"), pd: T("Nombres décorés"), sdink: T("Couleur de tes chiffres"), sdhl: T("Couleur de la case choisie"), surl: T("Surligneurs des mots mêlés"), ccblk: T("Cases noires des mots croisés"), flq: T("Cases définitions des mots fléchés"), wink: T("Encre des mots croisés et fléchés") };
   let lastG = '';
   $('#items').innerHTML = [...SHOP.filter(it => it.tab === shopTab), ...SHOP.filter(it => it.home === shopTab && it.tab !== shopTab && owns(it))].map(it => {
     const gk = it.tab === shopTab ? it.grp || it.slot : 'stx2';
@@ -4250,6 +4410,18 @@ MODS.sudoku = p => {
   render();
   return {
     fit: () => sizeBoard(board, n, n, 1),
+    coach: (() => { // deux cases évidentes : une ligne à compléter, puis une colonne ou un bloc
+      const lone = us => { for (const u of us) { const f = u.filter(i => !p.puzzle[i]); if (f.length === 1 && !ice.has(f[0])) return f[0]; } return -1; };
+      const a = lone(units.slice(0, n)), b = [...units.slice(n)].map(u => u.filter(i => !p.puzzle[i])).filter(f => f.length === 1 && f[0] !== a).map(f => f[0])[0] ?? -1;
+      const key = i => ctl.querySelector(`.pad [data-v="${p.solution[i]}"]`); if (a >= 0) { sel = a; render(); }
+      return () => {
+        const ok = i => i < 0 || cells[i] === p.solution[i], num = i => (cells[i] ? { k: 'x' + i, say: T("Il manque le {n}. Touche ce chiffre.", { n: p.solution[i] }), els: [key(i)] } : null);
+        if (noteMode || cells.filter((v, i) => v && !fixed[i]).length > 3) return { end: '' };
+        if (!ok(a)) return sel !== a ? { k: 'c' + a, say: T("Sur cette ligne, il ne manque qu'un chiffre. Touche la case."), els: [board.children[a]] } : num(a) || { k: 'n' + a, say: T("Sur cette ligne, il ne manque que le {n}. Touche ce chiffre.", { n: p.solution[a] }), els: [key(a)] };
+        if (!ok(b)) return sel !== b ? { k: 'c' + b, say: T("Ici aussi, il ne manque qu'un chiffre. Touche la case."), els: [board.children[b]] } : { k: 'n' + b, say: T("Il manque le {n}. Touche ce chiffre.", { n: p.solution[b] }), els: [key(b)] };
+        return { end: T("Bravo ! Chaque chiffre apparaît une seule fois par ligne, par colonne et par bloc. À toi !") };
+      };
+    })(),
     prog: () => { let a = 0, b = 0; for (let i = 0; i < N; i++) if (!fixed[i]) { b++; if (cells[i]) a++; } return b ? a / b : 1; },
     state: () => (cells.some((v, i) => v && !fixed[i]) || notes.some(Boolean) || errs ? { c: cells.map((v, i) => (fixed[i] ? 0 : v)), n: notes, h: hinted.map((x, i) => (x ? i : -1)).filter(i => i >= 0), i: [...ice], e: errs, le: lastErr } : null),
     restore(o) {
@@ -4370,6 +4542,11 @@ MODS.meles = p => {
       return sizeBoard(board, n, n);
     },
     prog: () => found.size / p.words.length,
+    coach: () => {
+      if (found.size) return { end: T("Bravo ! Trouve les autres mots de la liste.") };
+      const flat = w => ((w.cells[0] / n) | 0) === ((w.cells[w.cells.length - 1] / n) | 0), w = p.words.filter(flat).sort((x, y) => x.word.length - y.word.length)[0] || p.words[0];
+      return start >= 0 ? { k: 'w', say: T("{w} se cache ici. Glisse de la première à la dernière lettre.", { w: w.word }), els: [] } : { k: 'w', say: T("{w} se cache ici. Glisse de la première à la dernière lettre.", { w: w.word }), els: w.cells.map(i => board.children[i]) };
+    },
     state: () => (found.size || G.used || G.bonusDone ? { f: [...found], g: fog.map(f => [...f]), t: [...tipped] } : null),
     restore(o) {
       const pal = SURL[S.eq.surl] || HUES;
@@ -4566,6 +4743,17 @@ function wordGame(p, o) {
   return {
     api,
     fit: () => sizeBoard(board, W, H, o.gap),
+    coach: (() => {
+      let k0 = -1;
+      return () => {
+        if (k0 < 0) { const miss = k => slots[k].cells.filter(c => !letters[c]).length; k0 = slots.map((x, k) => k).filter(k => !solved[k]).sort((x, y) => miss(x) - miss(y) || x - y)[0]; if (k0 === undefined) return { end: '' }; cur = k0; sel = firstFree(k0); active = true; render(); }
+        const s2 = slots[k0], c = s2.cells.find(q => letters[q] !== g[q]);
+        if (c === undefined) return { end: free ? T("Bravo ! Touche une autre case pour changer de mot. La grille est vérifiée à la fin.") : T("Bravo ! La flèche montre où va chaque réponse. Touche une autre définition.") };
+        if (cur !== k0) return { end: '' }; // le joueur explore : on le laisse faire
+        const kb = ctl.querySelector(`.kb [data-k="${g[c]}"]`), here = sel === c && seen1(kb);
+        return { k: 'l' + c + (here ? 'k' : ''), say: T("Lis la définition : la réponse est {w}. Écris les lettres qui manquent.", { w: s2.word || s2.cells.map(q => g[q]).join('') }), els: [here ? kb : board.children[c]] };
+      };
+    })(),
     prog: () => { let a = 0, b = 0; for (let i = 0; i < N; i++) if (g[i] !== '#' && kind[i] !== 'give') { b++; if (letters[i]) a++; } return b ? a / b : 1; },
     state: () => (letters.some((x, i) => x && kind[i] !== 'give') || G.used ? { l: letters.map(x => x || '.'), k: kind, lk: locked.map(x => (x ? 1 : 0)), s: solved.map(x => (x ? 1 : 0)), f: failed ? 1 : 0 } : null),
     restore(q) {
@@ -4693,6 +4881,17 @@ MODS.croises = p => {
     pick = pick === k ? -1 : k; sfx.tap(); showCand();
   };
   [$('#cwp'), $('#side').firstElementChild].forEach(x => { if (x) x.addEventListener('click', onChip); }); // sur des éléments recréés à chaque partie
+  // premier niveau : une ligne de cases, puis le seul mot qui y entre
+  { let t = -1;
+    m.coach = () => {
+      if (t < 0) { const free1 = k => !slots[k].cells.every(c => api.letters[c]), fits = k => slots.filter((x, q) => !api.used(q) && x.cells.length === slots[k].cells.length && slots[k].cells.every((c, j) => !api.letters[c] || api.letters[c] === x.word[j])).length;
+        t = slots.map((x, k) => k).filter(free1).sort((a, b) => fits(a) - fits(b) || slots[b].cells.length - slots[a].cells.length)[0]; if (t === undefined) return { end: '' }; }
+      const n0 = slots.filter((x, k) => api.used(k)).length - p.anchors.length, w = slots[t].word;
+      if (api.used(t) || n0 > 0) return { end: T("Bravo ! Les lettres communes t'aident pour la suite. Rien n'est vérifié avant la fin.") };
+      const cell = slots[t].cells.find(c => !api.letters[c] && slots.filter(x => x.cells.includes(c)).length === 1) ?? slots[t].cells.find(c => !api.letters[c]);
+      if (pick === t || !(api.active && api.cur === t)) return { k: 'c', say: T("Ces {n} cases attendent un mot. Touche-les.", { n: w.length }), els: [$('.cc').children[cell]] };
+      return { k: 'w', say: T("Touche {w} dans la liste.", { w }), els: [$$(`.wl .chip[data-k="${t}"]`).find(seen1)] };
+    }; }
   // la grille prend toute la largeur, la liste occupe tout ce qui reste dessous
   $('#game').classList.add('is-cw');
   m.fit = () => {
@@ -4764,7 +4963,7 @@ MODS.fleches = p => {
   return m;
 };
 
-/* ---------- Zip ---------- */
+/* ---------- Chemin des nombres ---------- */
 const CRATE = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="4" fill="#c58a52"/><rect x="3" y="3" width="34" height="34" rx="4" fill="none" stroke="#8a5a2e" stroke-width="3"/><path d="M6 6l28 28M34 6L6 34" stroke="#8a5a2e" stroke-width="3"/><path d="M3 14h34M3 26h34" stroke="#a36d3c" stroke-width="1.5"/></svg>`;
 MODS.zip = p => {
   const n = p.n, N = n * n, walls = new Set(p.walls), clue = p.clue, holes = new Set(p.holes), M = N - holes.size;
@@ -4835,6 +5034,12 @@ MODS.zip = p => {
   return {
     fit: () => sizeBoard(board, n, n, 2),
     prog: () => (path.length - 1) / (M - 1),
+    coach: () => {
+      const i2 = p.solution.findIndex(c => clue[c] === 2), i3 = p.solution.findIndex(c => clue[c] === 3), nx = nextClue(), same = path.every((c, k) => c === p.solution[k]);
+      if (nx > 3 || (nx === 3 && !same)) return { end: T("C'est ça ! Relie la suite et remplis toutes les cases.") };
+      const to = nx === 2 ? i2 : i3, from = same ? path.length - 1 : 0, els = drag ? [] : p.solution.slice(from, to + 1).map(c => board.children[c]);
+      return nx === 2 ? { k: 'a', say: T("Pars du 1 et glisse jusqu'au 2."), els } : { k: 'b', say: T("Continue vers le 3, sans laisser de case vide."), els };
+    },
     state: () => (path.length > 1 ? { p: path } : null),
     restore(o) { path = o.p.slice(); render(); },
     hint() {
@@ -4850,7 +5055,16 @@ MODS.zip = p => {
   };
 };
 
+/* ---------- clavier du téléphone ---------- */
+function kbFit(h = window.visualViewport ? innerHeight - visualViewport.height - visualViewport.offsetTop : 0) {
+  const a = document.activeElement, on = h > 90 && a && /TEXTAREA|INPUT/.test(a.tagName) && a.closest('#sheet'), sc = $('#scrim');
+  sc.style.paddingBottom = on ? h / window.ZK + 'px' : ''; $('#sheet').style.maxHeight = on ? (innerHeight - h) / window.ZK - 8 + 'px' : ''; sc.classList.toggle('clavier', !!on);
+  if (on) $('#sheet').scrollTop = Math.max(0, a.offsetTop - 70);
+}
+if (window.visualViewport) visualViewport.addEventListener('resize', () => kbFit());
+document.addEventListener('focusout', () => setTimeout(() => kbFit(), 60));
 /* ---------- intégration native (Android / iOS) ---------- */
+let backAt = 0;
 function nativeSetup() {
   if (!CAP) return;
   // bouton retour Android : on remonte dans le jeu au lieu de quitter
@@ -4862,7 +5076,8 @@ function nativeSetup() {
       if (!$('#map').hidden) { $('#mapBack').click(); return; }
       if (!$('#shop').hidden) { $('#shopBack').click(); return; }
       if (!$('#defis').hidden) { $('#defisBack').click(); return; }
-      CAP.App.exitApp();
+      if (Date.now() - backAt < 2600) { CAP.App.exitApp(); return; }
+      backAt = Date.now(); pill(T("Appuie encore une fois pour quitter"), 2500);
     });
     // retour dans l'appli : on rafraîchit l'humeur de Biscotte et on reprogramme les rappels
     let offAt = Date.now(), offDay = today();
@@ -4911,10 +5126,9 @@ scheduleNotifs();
 try { if (CAP && CAP.SplashScreen) CAP.SplashScreen.hide({ fadeOutDuration: 200 }); } catch (e) {}
 boot().then(() => setTimeout(() => {
   askNotifOnce();
-  // retour après une absence ou série en danger : petite bannière façon notification
+  // retour après une absence : petite bannière façon notification
   const d = daysAway();
   if (d >= 2) { const [t, b] = notifFor(d); banner(t, b); }
-  else if (streakNow() > 0 && S.last !== today() && new Date().getHours() >= 18) banner(T("Ta série de {n} jour(s) s'arrête à minuit", {n: streakNow()}), T("Une seule grille suffit. Biscotte croise les pattes."));
 }, 500));
 }
 </script>
