@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carreau</title>
+<meta name="description" content="Sudoku, mots croisés, mots mêlés et trois autres jeux de grilles, sans pub.">
+<meta property="og:title" content="Carreau : 6 jeux de grilles sans pub">
+<meta property="og:description" content="Sudoku, mots croisés, mots mêlés, mots fléchés, mots casés et chemin des nombres.">
+<meta property="og:image" content="https://jumjamz.github.io/carreau/icon-512.png">
+<meta name="theme-color" content="#fff6ea">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<style>
+@font-face{font-family:Bricolage;font-weight:700;src:url(../bricolage-grotesque-latin-700-normal.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff6ea;color:#3a2333;font:500 18px/1.5 system-ui,sans-serif;padding:32px 22px;text-align:center}
+main{width:100%;max-width:400px}
+img{width:128px;height:128px;border-radius:30px;box-shadow:0 8px 24px rgba(58,35,51,.2)}
+h1{font:700 40px/1.1 Bricolage,system-ui,sans-serif;margin:20px 0 8px}
+p{margin:0 0 28px}
+a.b{display:block;text-decoration:none;border-radius:18px;padding:17px 20px;margin-bottom:12px;font:700 18px/1.2 Bricolage,system-ui,sans-serif;background:#3d55e8;color:#fff;box-shadow:0 4px 0 #22339a}
+a.b.alt{background:#fde8d0;color:#3a2333;box-shadow:none}
+a:focus-visible{outline:3px solid #f2994a;outline-offset:3px}
+footer{margin-top:28px;font-size:14px}footer a{color:#5d4553}
+</style>
+</head>
+<body>
+<main>
+  <img src="../icon-192.png" alt="" width="128" height="128">
+  <h1>Carreau</h1>
+  <p id="t">Sudoku, mots croisés, mots mêlés et trois autres jeux de grilles, sans pub.</p>
+  <a class="b" id="play" href="https://play.google.com/store/apps/details?id=fr.caltio.carreau" hidden>Google Play</a>
+  <a class="b" id="web" href="../">Jouer dans le navigateur</a>
+  <footer><a href="../confidentialite.html">Confidentialité / Privacy</a></footer>
+</main>
+<script>
+// À passer à true le jour où Carreau est ouvert à tout le monde sur Google Play.
+const SUR_GOOGLE_PLAY = false;
+const L = {
+  en: ['Sudoku, crosswords, word search and three more puzzle games, with no ads.', 'Play in your browser'],
+  es: ['Sudoku, crucigramas, sopas de letras y tres juegos más, sin anuncios.', 'Jugar en el navegador'],
+  pt: ['Sudoku, palavras cruzadas, caça-palavras e mais três jogos, sem anúncios.', 'Jogar no navegador'],
+  de: ['Sudoku, Kreuzworträtsel, Wortsuche und drei weitere Rätselspiele, ohne Werbung.', 'Im Browser spielen'],
+  it: ['Sudoku, parole crociate, parole intrecciate e altri tre giochi, senza pubblicità.', 'Gioca nel browser'],
+  nl: ['Sudoku, kruiswoordraadsels, woordzoekers en nog drie puzzels, zonder reclame.', 'Speel in je browser'],
+  pl: ['Sudoku, krzyżówki, wykreślanki i trzy inne łamigłówki, bez reklam.', 'Graj w przeglądarce'],
+  tr: ['Sudoku, kare bulmaca, kelime avı ve üç bulmaca daha, reklamsız.', 'Tarayıcıda oyna'],
+  ru: ['Судоку, кроссворды, поиск слов и ещё три головоломки, без рекламы.', 'Играть в браузере'],
+  vi: ['Sudoku, ô chữ, tìm từ và ba trò giải đố khác, không quảng cáo.', 'Chơi trên trình duyệt'],
+  id: ['Sudoku, teka-teki silang, cari kata, dan tiga permainan lain, tanpa iklan.', 'Main di browser'],
+  ja: ['数独、クロスワード、単語さがしなど6つのパズル。広告なし。', 'ブラウザで遊ぶ'],
+  ko: ['스도쿠, 크로스워드, 단어 찾기 등 퍼즐 6종. 광고 없음.', '브라우저에서 플레이'],
+  zh: ['数独、填字、单词搜索等六款益智游戏，无广告。', '在浏览器中玩'],
+  ar: ['سودوكو وكلمات متقاطعة وبحث عن الكلمات وثلاث ألعاب أخرى، بلا إعلانات.', 'العب في المتصفح'],
+  hi: ['सुडोकू, क्रॉसवर्ड, शब्द खोज और तीन और पहेलियाँ, बिना विज्ञापन।', 'ब्राउज़र में खेलें'],
+};
+const g = (navigator.languages || [navigator.language]).map(x => x.slice(0, 2)).find(x => x === 'fr' || L[x]) || 'en';
+if (L[g]) { document.documentElement.lang = g; if (g === 'ar') document.documentElement.dir = 'rtl'; document.getElementById('t').textContent = L[g][0]; document.getElementById('web').textContent = L[g][1]; }
+if (SUR_GOOGLE_PLAY) { document.getElementById('play').hidden = false; document.getElementById('web').classList.add('alt'); }
+</script>
+</body>
+</html>
