@@ -808,7 +808,7 @@ html.rtl .sheet,html.rtl .bubble,html.rtl .note,html.rtl .card,html.rtl .setrow,
 .zp .n.pin.hit{transform:scale(1.08)}
 .zp .n.pin.hit svg{filter:drop-shadow(0 0 2px var(--pc)) drop-shadow(0 0 2px var(--pc))}
 .pv.zpins{display:flex;align-items:center;justify-content:center;gap:2px}
-.pv.zpins .pvn:not(.pin){background:linear-gradient(180deg,#fffdf8,#f3e6d3);color:#3a2333;border-radius:26%;box-shadow:inset 0 0 0 2px #13a3a0,0 2px 0 rgba(58,35,51,.25);width:26%!important}
+.pv.zpins .pvn:not(.pin){background:var(--bi);color:var(--bd);border-radius:50%;width:26%!important}
 .pv.zpins .pvn{width:32%!important;aspect-ratio:1;display:grid;place-items:center;font:700 15px/1 var(--disp)}
 </style>
 
@@ -997,7 +997,7 @@ html.rtl .sheet,html.rtl .bubble,html.rtl .note,html.rtl .card,html.rtl .setrow,
 #gameTitle>span:first-child{white-space:nowrap}
 @media (max-width:480px){#gameTitle .hardtag:not(.bosstag){font-size:0;gap:0;padding:2px;border-radius:50%}}
 /* ---- bandeau des trois étoiles ---- */
-.goals{flex:none;display:grid;grid-template-columns:auto 1fr auto;gap:6px;width:100%;max-width:760px;margin:0 auto;padding:7px 10px 0;background:none;text-align:start;position:relative;z-index:2}
+.goals{flex:none;display:grid;grid-template-columns:auto 1fr auto;gap:6px;width:100%;max-width:760px;margin:0 auto;padding:7px 10px 5px;background:none;text-align:start;position:relative;z-index:2}
 .goals[hidden]{display:none}
 .goal{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;height:28px;padding:0 9px 0 5px;border-radius:14px;background:var(--card);box-shadow:var(--sh);color:var(--ink);transition:opacity .4s,background-color .4s}
 .goal b{font:700 13px/1 var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}
@@ -1447,13 +1447,7 @@ button.tro:active>span{transform:translateY(-4px)}.trst{display:flex;justify-con
 .defs h3,.side .wl .dfh,.side .wl section>h3{font:700 14px/1.2 var(--disp);color:var(--mute);margin:8px 8px 4px}
 .side .wl section:has(.df){display:block;padding:4px 0}
 @media (min-width:980px) and (min-aspect-ratio:1/1) and (min-height:560px){.stage.has-side ~ .controls .cluebar .lst{display:none}}
-/* 1.0.6 : nombres sur de petits carreaux */
-.zp .n:not(.pin){width:68%;border-radius:26%;background:linear-gradient(180deg,#fffdf8,#f3e6d3);color:#3a2333;box-shadow:inset 0 0 0 calc(var(--cell)*.05) var(--pc),0 calc(var(--cell)*.045) 0 rgba(58,35,51,.28);font-size:calc(var(--cell)*.34)}
-.zp .n.hit:not(.pin){background:var(--pc);color:var(--on);box-shadow:inset 0 0 0 calc(var(--cell)*.05) #fffdf8,0 calc(var(--cell)*.045) 0 rgba(58,35,51,.28)}
 /* 1.0.6 : guide du premier niveau */
-.paw{position:absolute;left:0;top:0;width:44px;height:57px;margin:5px 0 0 -22px;z-index:40;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 4px 5px rgba(40,22,36,.35))}.paw svg{display:block;width:100%;height:100%}
-.coachon{box-shadow:0 0 0 3px #f2994a!important;position:relative;z-index:3;border-radius:8px}
-#game.popbud.coach .buddy{opacity:1}#game.popbud.coach .goals{opacity:0}
 /* 1.0.6 : aide, message, partage */
 .helps{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;padding:10px 0;border-bottom:2px solid var(--line)}
 .helps button{display:flex;align-items:center;gap:9px;min-height:50px;padding:6px 12px;border-radius:14px;background:var(--soft);color:var(--ink);font:600 14.5px/1.15 var(--disp);text-align:start}.helps svg{width:24px;height:24px;flex:none}.helps span{min-width:0;overflow-wrap:anywhere}
@@ -1468,6 +1462,51 @@ button.tro:active>span{transform:translateY(-4px)}.trst{display:flex;justify-con
 .chr{display:inline-flex;align-items:center;gap:3px;margin-inline-start:8px;color:var(--ink);white-space:nowrap;vertical-align:bottom}.chr svg{width:14px;height:14px;flex:none}.chr b{font:700 1.06em/1.2 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
 @media (max-width:389px){#gameTitle small{font-size:12px;letter-spacing:-.01em}.chr{margin-inline-start:5px;gap:2px}.chr svg{width:12px;height:12px}}@media (max-width:345px){#gameTitle{font-size:16px}#gameTitle small{font-size:10.5px}}
 .tmrow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:4px 0 10px;color:var(--ink);font:600 15px/1.2 var(--disp)}.tmrow svg{width:22px;height:22px;flex:none}.tmrow b{font:800 21px/1.1 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}.tmrow small{font:600 13.5px/1.2 "Nunito Sans",sans-serif;color:var(--mute)}.tmrow em{font-style:normal;font-size:14px;padding:4px 10px;border-radius:12px;background:#ffd75a;color:#3a2333}
+/* 1.0.7 : visite des récompenses */
+.tuto.full{position:fixed;z-index:60;background:rgba(40,22,36,.5)}
+.tdemo:has(.tst) .tpaw{display:none}.rtl .tsay,.rtl .tarr b,.rtl .tskip,.rtl .tcard .btn,.rtl .tpass,.rtl .btn.rwl{direction:rtl}.tdots{display:flex;gap:7px}.tdots i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 20%,transparent);transition:background-color .2s}.tdots i.on{background:var(--pc)}
+.tst{display:flex;gap:18px}.tst>span{display:grid;justify-items:center;gap:8px}.tst .ti{width:44px;height:44px;border-radius:13px;background:#fffdf8;color:#3a2333;display:grid;place-items:center;box-shadow:0 2px 0 rgba(58,35,51,.18);transition:background-color .25s,color .25s}.tst .ti svg{width:26px;height:26px}
+.tst .ts{position:relative;width:46px;height:46px}.tst .ts svg{width:100%;height:100%;display:block}.tst .ts b{position:absolute;inset:0;transform:scale(0) rotate(-50deg);transition:transform .45s cubic-bezier(.2,1.7,.4,1)}.tst .on .ts b{transform:none}.tst .on .ti{background:#2f9e5b;color:#fff}
+.tte{position:relative;display:flex;align-items:center;gap:96px}.tlv{width:58px;height:58px;border-radius:16px;background:#fffdf8;color:var(--pc);display:grid;place-items:center;font:600 24px/1 var(--disp);box-shadow:0 0 0 4px var(--pc),0 5px 0 4px rgba(58,35,51,.16);transition:background-color .2s}.tlv.ok{background:#2f9e5b;color:#fff}.tlv svg{width:32px;height:32px}
+.tte .pill{background:#fffdf8;color:#3a2333}.tfl{position:absolute;left:18px;top:18px}.tfl i{position:absolute;width:22px;height:22px;opacity:0}.tfl svg{width:100%;height:100%;display:block}.tfl.go i{animation:tufly .75s calc(var(--i)*.09s) cubic-bezier(.4,0,.5,1) both}
+@keyframes tufly{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1;transform:translate(26px,calc(-30px + var(--i)*9px)) scale(1.15)}90%{opacity:1}100%{opacity:0;transform:translate(152px,0) scale(.8)}}
+.tbo{display:flex;align-items:center;gap:12px}.tbc{width:96px;display:block}.tbc .cat{width:100%;display:block}.tbc.pop{animation:tuhop .5s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 100%}@keyframes tuhop{35%{transform:translateY(-9px) scale(.97,1.05)}70%{transform:scale(1.06,.93)}}
+.tbi{width:66px;padding:6px 4px 8px;border-radius:14px;background:#fffdf8;color:#3a2333;display:grid;justify-items:center;gap:4px;box-shadow:0 2px 0 rgba(58,35,51,.18);transition:box-shadow .2s}.tbi.on{box-shadow:0 0 0 3px var(--pc)}.tbi i{width:46px;display:block}.tbi .cat{width:100%;display:block}.tbi b{display:flex;align-items:center;gap:3px;font:700 14px/1 var(--disp)}.tbi b svg{width:16px;height:16px}
+.tjo{display:flex;align-items:center;gap:12px;margin-top:-22px}.tjo .hintbtn{pointer-events:none;display:inline-flex;min-width:92px;justify-content:center}.tjo .hintbtn.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.btn.rwl{display:flex;align-items:center;justify-content:center;gap:5px;font-size:15.5px;line-height:1.15;padding:8px 14px}.btn.rwl svg{width:21px;height:21px;flex:none}.btn.rwl span{margin-inline-start:5px}
+/* 1.0.7 : tutoriel */
+.tarr svg{display:block}
+.tskip{position:absolute;left:50%;bottom:1px;transform:translateX(-50%);z-index:7;min-height:34px;padding:0 16px;border-radius:17px;background:#fffdf8;color:#3a2333;font:600 14px/1.1 var(--disp);box-shadow:0 2px 0 rgba(58,35,51,.18),0 5px 12px rgba(58,35,51,.16);white-space:nowrap}.tskip::before{content:'';position:absolute;inset:-6px -8px}
+.scene .roofcat.tujump{animation:tujump 2.6s ease-in-out infinite}
+@keyframes tujump{0%,46%,100%{transform:none}8%{transform:scale(1.08,.88)}20%{transform:translateY(-16%) rotate(-6deg) scale(.97,1.05)}32%{transform:scale(1.07,.9)}39%{transform:translateY(-4%)}}
+.tarr{position:absolute;z-index:8;display:flex;align-items:center;gap:4px;transform:translate(-100%,-50%);pointer-events:none;animation:tuside 1.1s ease-in-out infinite;transition:opacity .3s}.tarr.rt{transform:translate(0,-50%);flex-direction:row-reverse;animation-name:tusider}
+.tarr b{background:#fffdf8;color:#3a2333;border-radius:14px;padding:8px 11px;max-width:calc(var(--w) - 40px);width:max-content;font:700 14px/1.2 var(--ui);text-align:center;text-wrap:balance;box-shadow:0 3px 0 rgba(58,35,51,.18),0 6px 14px rgba(58,35,51,.2)}
+.tarr svg{width:34px;flex:none;transform:rotate(-90deg);filter:drop-shadow(0 2px 2px rgba(40,22,36,.3))}.tarr.rt svg{transform:rotate(90deg)}
+@keyframes tuside{50%{transform:translate(calc(-100% + 9px),-50%)}}@keyframes tusider{50%{transform:translate(-9px,-50%)}}
+#map.tuing .bar{position:relative;z-index:31}
+#map.tuing .tarr,#map.tuing .combo,#map.tuing .mapgo,#map.tuing .mapcat{opacity:0}
+.tuto{position:absolute;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent 40%,rgba(40,22,36,.32))}
+.tcard{position:relative;width:100%;max-width:420px;background:var(--bg);color:var(--ink);border-radius:26px;padding:64px 18px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 5px 0 rgba(58,35,51,.16),0 14px 34px rgba(40,22,36,.32);animation:tucard .5s .25s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes tucard{from{transform:translateY(115%)}}
+.tcat{position:absolute;left:50%;top:-66px;width:116px;margin-left:-58px;animation:tucat .75s .55s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 100%}.tcat .cat{width:100%;display:block}.tcat.hey .cat{animation:tuhey 1.5s 1.1s ease-in-out both;transform-origin:50% 100%}
+@keyframes tucat{0%{transform:translateY(120%) scale(.6)}45%{transform:translateY(-34%) scale(.95,1.08) rotate(-7deg)}75%{transform:translateY(0) scale(1.1,.88)}100%{transform:none}}
+@keyframes tuhey{0%,100%{transform:none}15%{transform:rotate(-8deg) scale(1.03)}35%{transform:rotate(8deg) scale(1.03)}55%{transform:rotate(-6deg)}75%{transform:translateY(-9px) scale(.98,1.04)}88%{transform:scale(1.06,.93)}}
+.tsay{margin:0;min-height:2.5em;display:grid;place-items:center;font:700 17px/1.3 var(--ui);text-align:center;text-wrap:balance}.tsay.pop{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+.tcard .btn{min-height:50px}.tpass{min-height:40px;padding:0 16px;font:600 14px/1 var(--ui);color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.tdemo{position:relative;width:100%;height:142px;border-radius:18px;background:color-mix(in srgb,var(--pc) 16%,var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;overflow:hidden}.tdemo[hidden]{display:none}
+.tg{display:grid;grid-template-columns:repeat(var(--n),32px);gap:2px;padding:3px;border-radius:9px;background:color-mix(in srgb,var(--pc) 45%,#3a2333);transition:background-color .3s}
+.tg>i{height:32px;display:grid;place-items:center;position:relative;background:#fffdf8;color:#3a2333;font:600 18px/1 var(--disp);font-style:normal;border-radius:4px;transition:background-color .2s}
+.tg>i.sel{background:#ffe08a}.tg>i.hit{background:color-mix(in srgb,var(--pc) 45%,#fffdf8)}.tg>i.pop{animation:tupop .3s cubic-bezier(.2,1.6,.4,1)}@keyframes tupop{from{transform:scale(.72)}}.tg.low{grid-template-columns:repeat(var(--n),30px)}.tg.low>i{height:26px;font-size:16px}.tg.ok{background:#2f9e5b}.tg.ok>i{background:#dff5e6}
+.tg.keys{background:none;gap:4px;padding:0}.tg.keys>i{border-radius:8px;box-shadow:0 2px 0 rgba(58,35,51,.2);height:30px}
+.tg>i.n1::before{content:'1';position:absolute;left:3px;top:3px;font:700 9px/1 var(--ui)}.tg>i.blk{background:color-mix(in srgb,var(--pc) 30%,#fffdf8);overflow:visible;z-index:1}.blk .cat{width:26px;height:auto}.blk .fa{position:absolute;right:-9px;top:10px;width:9px;height:12px;color:#3a2333}
+.tch{padding:6px 11px;border-radius:10px;background:#fffdf8;color:#3a2333;font:700 14px/1 var(--ui);letter-spacing:.04em;box-shadow:0 2px 0 rgba(58,35,51,.18);transition:opacity .3s}.tch.st{opacity:.5;text-decoration:line-through}.tchs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tdef{display:flex;align-items:center;gap:6px;padding:4px 14px;border-radius:12px;background:#fffdf8;color:#3a2333;font:700 16px/1 var(--ui);box-shadow:0 2px 0 rgba(58,35,51,.18)}.tdef .cat{width:36px;height:auto}
+.tz{position:relative;width:120px;height:120px}.tz .tg{position:absolute;inset:0;grid-template-columns:repeat(3,1fr);padding:0;gap:2px;overflow:hidden}.tz .tg>i{height:auto;border-radius:0}.tz .tg>i.on{background:color-mix(in srgb,var(--pc) 22%,#fffdf8)}
+.tz svg{position:absolute;inset:0;width:100%;height:100%}.tz polyline{fill:none;stroke:var(--pc);stroke-width:15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 20;stroke-dashoffset:8;transition:stroke-dashoffset .3s linear}
+.tz>b{position:absolute;width:25px;height:25px;margin:-12.5px 0 0 -12.5px;border-radius:50%;display:grid;place-items:center;background:#3a2333;color:#fffdf8;font:600 14px/1 var(--disp);transition:background-color .2s}.tz>b.on{background:var(--pc);color:var(--on)}
+.tpaw{position:absolute;left:0;top:0;width:34px;margin:4px 0 0 -17px;z-index:5;transition:transform .42s cubic-bezier(.4,0,.3,1);pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,22,36,.35))}.tpaw i,.tpaw svg{display:block;width:100%}.tpaw i.tp{animation:tutap .32s ease-out;transform-origin:50% 0}@keyframes tutap{40%{transform:scale(.8)}}
+@media (max-height:560px){.tcard{padding-top:44px;gap:8px}.tcat{width:88px;margin-left:-44px;top:-54px}.tdemo{height:132px}.tsay{font-size:15px;min-height:0}.tcard .btn{min-height:44px}.tpass{min-height:32px}}
+@media (max-height:480px) and (orientation:landscape){.tcard{max-width:640px;display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:16px}.tcard .tdemo{grid-column:1;grid-row:1/4}.tcard:has(.tdemo[hidden]){grid-template-columns:1fr}}
 /* 1.0.6 : confidentialité et crédits */
 .scene .plaque.pdoor{white-space:normal;width:max-content;max-width:calc(var(--u) * var(--mw));text-wrap:balance;line-height:1.08}
 #mapTitle b{font-weight:inherit}#mapTitle.two b{font-size:15px;line-height:1.05;display:inline-block;text-wrap:balance}#mapTitle.two{line-height:1.05}#mapTitle.two small{font-size:11.5px;margin-top:1px}
@@ -2689,7 +2728,7 @@ function glyph(type, x, y) {
     const grid = ['...', '.#.', '...', '.#.'].map((r, b) => [...r].map((ch, a) => (ch === '#' ? '' : `<rect x="${X0 + a * c + .6}" y="${Y0 + b * c + .6}" width="${c - 1.200}" height="${c - 1.200}" rx="1.300" fill="#fffaf0"/>${b ? '' : `<text x="${X0 + (a + .5) * c}" y="${Y0 + 10.200}" font-size="10.500" fill="#b3263c" ${F}>${'MOT'[a]}</text>`}`)).join('')).join('');
     return `<g transform="translate(${cx} ${top + 23}) scale(.86) translate(${-cx} ${-(top + 25.500)})">${list}<rect x="${X0 - 1.500}" y="${Y0 - 1.500}" width="${3 * c + 3}" height="${4 * c + 3}" rx="3.200" fill="#2b1a3a"/>${grid}</g>`;
   }
-  return `<g><path d="M${cx - 20} ${top + 4}h40v14h-40v14h40v14" stroke="${C.turq}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${[[cx - 20, top + 4, 1], [cx + 20, top + 18, 2], [cx + 20, top + 46, 3]].map(([a, b, t]) => `<rect x="${a - 7}" y="${b - 7}" width="14" height="14" rx="3.600" fill="#fffaf0" stroke="#3a2333" stroke-width="1.600"/><text x="${a}" y="${b + 3.6}" font-family="Bricolage Grotesque,system-ui" font-weight="700" font-size="10" fill="#3a2333" text-anchor="middle">${t}</text>`).join('')}</g>`;
+  return `<g><path d="M${cx - 20} ${top + 4}h40v14h-40v14h40v14" stroke="${C.turq}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${[[cx - 20, top + 4, 1], [cx + 20, top + 18, 2], [cx + 20, top + 46, 3]].map(([a, b, t]) => `<circle cx="${a}" cy="${b}" r="7" fill="${s}"/><text x="${a}" y="${b + 3.6}" font-family="Bricolage Grotesque,system-ui" font-weight="700" font-size="10" fill="var(--inside)" text-anchor="middle">${t}</text>`).join('')}</g>`;
 }
 const WIMG = { sudoku: 0, meles: 1, croises: 2, fleches: 3, mx: 4 };
 function windowSVG(x, y, i, type, c) {
@@ -3090,7 +3129,7 @@ const Ads = {
 };
 const tileArt = (L, c, set) => A.tile(set || S.eq.tiles, Math.floor((L - 1) / CH) * 3 + ((L - 1) % CH === CH - 1 ? 5 : 0), c, L % 2);
 function setPath(pid) { const P = PATHS[pid]; const r = document.documentElement.style; r.setProperty('--pc', P.c); r.setProperty('--on', P.on); }
-function show(id) { ['home', 'map', 'game', 'shop', 'defis'].forEach(v => { $('#' + v).hidden = v !== id; }); window.scrollTo(0, 0); }
+function show(id) { tutoOff(); ['home', 'map', 'game', 'shop', 'defis'].forEach(v => { $('#' + v).hidden = v !== id; }); window.scrollTo(0, 0); }
 const starPill = () => `<button class="pill sp" data-go="shop:etoiles" aria-label="${T("{n} étoiles, ouvrir la boutique", {n: starBank()})}">${I.star(true)}<b>${starBank()}</b></button>`;
 function wallet(k) { return `${starPill()}<button class="pill" data-go="shop:bonus" aria-label="${T("{n} tesselles, ouvrir la boutique", {n: S.coins})}">${I.tess}<b>${S.coins}</b></button>${k ? '' : `<button class="pill" data-go="shop:bonus" aria-label="${T("{n} jokers", {n: S.jokers})}">${I.joker}<b>${S.jokers}</b></button>`}`; }
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; sfx.tap(); const [v, arg] = g.dataset.go.split(':'); if (v === 'shop') openShop(arg); });
@@ -3197,9 +3236,9 @@ const DAILY_LEVEL = { sudoku: 152, meles: 70, croises: 140, fleches: 122, zip: 1
 const WD = [0, 1, 2, 3, 4, 5, 6].map(i => fmtDate(new Date(2023, 0, 1 + i), { weekday: 'long' }));
 const MO = [...Array(12).keys()].map(i => fmtDate(new Date(2023, i, 1), { month: 'long' }));
 const cap1 = x => x ? x[0].toLocaleUpperCase(LANG) + x.slice(1) : x;
-const fresh1 = () => !S.stats.win && ORDER.every(k => S.p[k].lvl === 1);
+const fresh1 = () => !S.stats.win && ORDER.every(k => S.p[k].lvl === 1), tuHome = () => fresh1() && !S.seen.tuno;
 function homeLine() {
-  if (fresh1()) return T("Bienvenue ! Choisis un jeu, je te montre comment on joue.");
+  if (tuHome()) return T("Bienvenue ! Choisis ton jeu pour commencer.");
   if (!S.seen['night'] && ORDER.some(p => S.p[p].lvl > 2) && (S.seen['n-tip'] || 0) < 4) { S.seen['n-tip'] = (S.seen['n-tip'] || 0) + 1; save(); return T("Touche le soleil ou la lune, là-haut : ça passe du mode jour au mode nuit."); }
   const m = MOOD_LINES[moodState()]; return m ? pickOne(m) : pickOne(LINES_HOME); }
 function weekDays() { const d = new Date(), wd = (d.getDay() + 6) % 7, out = []; for (let i = 0; i < 7; i++) { const x = new Date(d); x.setDate(d.getDate() - wd + i); out.push(x); } return out; }
@@ -3208,7 +3247,7 @@ const vue = (i, k) => `background-image:url(w-vues.webp);background-size:1600% 7
 const zonesDone = pid => Math.floor((S.p[pid].lvl - 1) / CH);
 let homeSize = '';
 function renderHome() {
-  requestAnimationFrame(() => { const c = $('.calsign'); if (!c) return; const b = $('b', c); let f = parseFloat(getComputedStyle(b).fontSize); while (c.scrollHeight > c.clientHeight + 1 && f > 12) { f -= 1; b.style.fontSize = f + 'px'; b.style.lineHeight = '1'; } }); // le nom du défi tient toujours sur la feuille du calendrier
+  requestAnimationFrame(() => { const c = $('.calsign'); if (!c) return; { const h = $('.cs-top', c); h.style.fontSize = ''; let g = parseFloat(getComputedStyle(h).fontSize); while ((h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 1) && g > 6) { g -= .5; h.style.fontSize = g + 'px'; } } const b = $('b', c); let f = parseFloat(getComputedStyle(b).fontSize); while (c.scrollHeight > c.clientHeight + 1 && f > 12) { f -= 1; b.style.fontSize = f + 'px'; b.style.lineHeight = '1'; } }); // le nom du défi tient toujours sur la feuille du calendrier
   setPath(S.recent);
   $('#homeWallet').innerHTML = `${streakNow() ? `<span class="pill flame" title="${T("Jours joués")}">${I.flame}<b>${streakNow()}</b></span>` : ''}${wallet(1)}`;
   $('#homeLogo').innerHTML = A.logo(catOpts('idle', true));
@@ -3232,6 +3271,10 @@ function renderHome() {
      <button class="calsign${done ? ' done' : ''}" style="${pct(Lh.cal.x, Lh.cal.y, Lh.cal.w, Lh.cal.h)};--c:${PATHS[t].c}" aria-label="${T("Défi du jour")} : ${PATHS[t].name}${done ? ', ' + T("réussi") : ''}"><span class="cs-top">${T("Défi du jour")}</span><b>${d.getDate()}</b><span class="cs-g">${PATHS[t].name}</span>${done ? `<i class="cs-ok">${I.check}</i>` : ''}</button>
      <button class="mailbtn" style="${pct(Lh.mail.x - 6, Lh.mail.y - 22, 68, 72)}" aria-label="${T("Quêtes et succès")}"><span class="badge" id="mailBadge" hidden></span></button>
      <div class="roofcat" style="${at(Lh.cat.x, Lh.cat.y)};width:${Lh.cat.w / VW * 100}%">${catSVG('idle', true)}</div>${CAT ? `<span class="plate roofplate" style="${at(Lh.cat.x + Lh.cat.w / 2, Lh.roof + 2)}">${CAT}</span>` : ''}<p class="bubble roof" style="${at(Lh.bubble.x, Lh.bubble.y)};max-width:${Lh.bubble.w / VW * 100}%">${homeLine()}</p><button class="sunbtn${S.seen['night'] ? '' : ' hint'}" style="${pct(Lh.sun.x - 44, Lh.sun.y - 34, 88, 92)}" aria-label="${T("Passer en mode jour ou nuit")}"><span class="sunlab">${modeLab()}</span></button>`;
+  if (tuHome()) {
+    sc.insertAdjacentHTML('beforeend', `<button class="tskip">${T("Passer le tutoriel")}</button>`);
+    $('.roofcat', sc).classList.add('tujump');
+  }
   updateBadges();
   // noms longs (portugais, polonais, arabe…) : le panneau reste dans la largeur de sa fenêtre
   const fitSigns = () => { const u = sc.clientWidth / VW, gap = Math.abs((Lh.wins[1].x - Lh.wins[0].x) * u) - 5; $$('.winbtn:not(.door) + .plaque', sc).forEach(e => { e.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(e).fontSize); e.offsetWidth > gap && f > 8.5; f -= .5) e.style.fontSize = f + 'px'; }); };
@@ -3239,12 +3282,122 @@ function renderHome() {
 }
 $('#scene').addEventListener('click', e => {
   const b = e.target.closest('.winbtn');
-  if (b) { sfx.tap(); S.recent = b.dataset.p; save(); if (fresh1()) { mapPid = b.dataset.p; startLevel(mapPid, 1); } else openMap(b.dataset.p); return; }
+  if (b) { sfx.tap(); S.recent = b.dataset.p; save(); openMap(b.dataset.p); return; }
+  if (e.target.closest('.tskip')) { sfx.tap(); S.seen.tuno = 1; save(); renderHome(); return; }
   if (e.target.closest('.calsign')) { sfx.tap(); openDefis('cal'); return; }
   if (e.target.closest('.mailbtn')) { sfx.tap(); openDefis('quetes'); return; }
   if (e.target.closest('.sunbtn')) { toggleDayNight(); return; }
   if (e.target.closest('.roofcat')) { sfx.meow(); const c = $('.roofcat'); c.classList.remove('boing'); void c.offsetWidth; c.classList.add('boing'); $('.bubble.roof').textContent = homeLine(); }
 });
+
+/* ================= TUTORIEL =================
+   Trois temps : choisir son jeu (accueil), découvrir le chemin et la règle (carte), toucher le niveau 1. Rien dans le niveau. */
+const ARROW = '<svg viewBox="0 0 48 58" aria-hidden="true"><path d="M19 4h10a5 5 0 0 1 5 5v17h5.500c4.200 0 6.300 4.900 3.500 8L27.600 51.600a4.900 4.900 0 0 1-7.200 0L5 34c-2.800-3.100-.700-8 3.500-8H14V9a5 5 0 0 1 5-5z" fill="var(--c,var(--pc))" stroke="#fffdf8" stroke-width="4.500" stroke-linejoin="round"/></svg>';
+const CATW = { fr: 'CHAT', en: 'CAT', es: 'GATO', pt: 'GATO', de: 'KATZE', it: 'GATTO', nl: 'KAT', pl: 'KOT', tr: 'KEDİ', id: 'KUCING' };
+var tuEl = null, tuRun = 0;
+function tutoOff() { tuRun++; if (tuEl) tuEl.remove(); tuEl = null; const m = $('#map'); if (m) m.classList.remove('tuing'); }
+const TURULE = {
+  sudoku: () => T("Chaque ligne, colonne et bloc contient 1 à {n}.", { n: 6 }), meles: () => T("Retrouve tous les mots de la liste. Glisse le doigt de la première à la dernière lettre."),
+  mx: () => T("Lis la définition et écris la réponse, une lettre par case."), fleches: () => T("Suis la flèche : elle montre où écrire la réponse."),
+  croises: () => T("Choisis un mot de la liste et place-le là où il rentre pile."), zip: () => RULES.zip(),
+};
+// petite démonstration en boucle, jouée par la patte de Biscotte
+function tuDemo(host, pid) {
+  const run = tuRun, w = [...(CATW[GLANG] || 'CAT')], n = w.length, still = reduced(), cell = (t = '', c = '') => `<i class="${c}">${t}</i>`, row = (k, h, c = '') => `<div class="tg ${c}" style="--n:${k}">${h}</div>`;
+  const me = catSVG('idle'), fr = [], q = x => $(x, host), qq = x => $$(x, host);
+  let reset = () => {}, paw = null;
+  const go = (el, ms = 420) => { if (!paw) return; const H = host.getBoundingClientRect(), r = el.getBoundingClientRect(), z = window.ZK || 1; paw.style.transitionDuration = ms + 'ms'; paw.style.transform = `translate(${((r.left + r.width / 2 - H.left) / z).toFixed(1)}px,${((r.top + r.height / 2 - H.top) / z).toFixed(1)}px)`; };
+  const away = () => { if (paw) { paw.style.transitionDuration = '420ms'; paw.style.transform = `translate(${host.clientWidth * .88}px,${host.clientHeight * .74}px)`; } };
+  const tap = () => { if (!paw) return; paw.firstChild.classList.remove('tp'); void paw.offsetWidth; paw.firstChild.classList.add('tp'); };
+  if (pid === 'sudoku') {
+    host.innerHTML = row(3, [5, 1, 4, 2, '', 6].map(v => cell(v)).join('')) + row(6, [1, 2, 3, 4, 5, 6].map(v => cell(v, 'key')).join(''), 'keys');
+    const c = q('.tg').children[4], k = q('.keys').children[2]; reset = () => { c.textContent = ''; c.className = ''; q('.tg').classList.remove('ok'); };
+    fr.push([500, () => go(c)], [480, () => { tap(); c.className = 'sel'; }], [420, () => go(k)], [480, () => { tap(); c.textContent = 3; c.className = 'sel pop'; }], [450, () => { q('.tg').classList.add('ok'); away(); }]);
+  } else if (pid === 'meles') {
+    const abc = 'BISCOTEMARL', f = i => abc[(i * 7 + 3) % abc.length], W = n + 1;
+    host.innerHTML = `<span class="tch">${w.join('')}</span>` + row(W, Array.from({ length: W * 3 }, (_, i) => cell(i >= W && i < W + n ? w[i - W] : f(i))).join(''), 'low');
+    const cs = [...q('.tg').children].slice(W, W + n); reset = () => { cs.forEach(c => { c.className = ''; }); q('.tch').classList.remove('st'); };
+    fr.push([500, () => go(cs[0])], [500, () => { tap(); cs[0].className = 'hit'; }], ...cs.slice(1).map((c, i) => [i ? 230 : 260, () => { go(c, 230); c.className = 'hit'; }]), [350, () => { q('.tch').classList.add('st'); cs.forEach(c => { c.className = 'hit pop'; }); away(); }]);
+  } else if (pid === 'mx' || pid === 'fleches') {
+    host.innerHTML = pid === 'mx' ? `<span class="tdef"><b>1.</b>${me}</span>` + row(n, w.map((c, i) => cell('', i ? '' : 'n1')).join('')) : row(n + 1, `<i class="blk">${me}<svg class="fa" viewBox="0 0 10 12"><path d="M0 0l9 6-9 6z" fill="currentColor"/></svg></i>` + w.map(() => cell()).join(''));
+    const cs = [...q('.tg').children].slice(pid === 'mx' ? 0 : 1), src = q(pid === 'mx' ? '.tdef' : '.blk'); reset = () => cs.forEach(c => { if (c.firstChild) c.textContent = ''; c.classList.remove('pop', 'sel'); });
+    fr.push([500, () => go(src)], [480, () => tap()], [450, () => go(cs[0])], [480, () => { tap(); cs[0].classList.add('sel'); }], [260, away], ...cs.map((c, i) => [i ? 300 : 420, () => { c.textContent = w[i]; c.classList.add('pop'); cs.forEach(x => x.classList.remove('sel')); if (cs[i + 1]) cs[i + 1].classList.add('sel'); }]));
+  } else if (pid === 'croises') {
+    host.innerHTML = `<div class="tchs">${['CARREAU', w.join(''), 'BISCOTTE'].map(x => `<span class="tch">${x}</span>`).join('')}</div>` + row(n, w.map(() => cell()).join(''));
+    const cs = [...q('.tg').children], ch = qq('.tch')[1]; reset = () => { cs.forEach(c => { c.textContent = ''; c.className = ''; }); ch.classList.remove('st'); };
+    fr.push([500, () => go(cs[Math.floor(n / 2)])], [480, () => { tap(); cs.forEach(c => { c.className = 'sel'; }); }], [450, () => go(ch)], [480, () => { tap(); ch.classList.add('st'); cs.forEach((c, i) => { c.textContent = w[i]; c.className = 'pop'; }); }], [420, away]);
+  } else if (pid === 'etoiles') {
+    host.innerHTML = `<div class="tst">${Object.values(GI()).map(x => `<span><i class="ti">${x}</i><i class="ts">${I.star(false)}<b>${I.star(true)}</b></i></span>`).join('')}</div>`;
+    const cs = qq('.tst>span'); reset = () => cs.forEach(c => { c.className = ''; });
+    fr.push([500, () => {}], ...cs.map(c => [620, () => { c.className = 'on'; }]));
+  } else if (pid === 'tesselles') {
+    host.innerHTML = `<div class="tte"><span class="tlv">1</span><span class="tfl">${Array.from({ length: 5 }, (_, i) => `<i style="--i:${i}">${I.tess}</i>`).join('')}</span><span class="pill">${I.tess}<b>300</b></span></div>`;
+    const lv = q('.tlv'), fl = q('.tfl'), n1 = q('.pill b'); reset = () => { lv.className = 'tlv'; lv.textContent = '1'; fl.className = 'tfl'; n1.textContent = 300; };
+    fr.push([450, () => go(lv)], [480, () => { tap(); lv.className = 'tlv ok'; lv.innerHTML = I.check; }], [350, () => { fl.className = 'tfl go'; away(); }], ...[305, 310, 315, 320].map((v, i) => [i ? 110 : 620, () => { n1.textContent = v; }]));
+  } else if (pid === 'boutique') {
+    const cat = acc => A.cat({ mood: 'happy', fur: S.eq.fur, acc: acc || [S.eq.head, S.eq.face, S.eq.neck].join(' ') }), it = [['fleurs', I.star(true), 60], ['paille', I.tess, 900]];
+    host.innerHTML = `<div class="tbo"><span class="tbc">${cat()}</span>${it.map(([a, ic, pr]) => `<span class="tbi"><i>${A.cat({ fur: S.eq.fur, acc: a })}</i><b>${ic}${pr}</b></span>`).join('')}</div>`;
+    const c = q('.tbc'), b = qq('.tbi'), put = k => [[500, () => go(b[k])], [480, () => { tap(); b.forEach((x, j) => x.classList.toggle('on', j === k)); c.innerHTML = cat(it[k][0]); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }]];
+    reset = () => { b.forEach(x => x.classList.remove('on')); c.innerHTML = cat(); c.classList.remove('pop'); }; fr.push(...put(0), [500, () => {}], ...put(1), [500, away]);
+  } else if (pid === 'jokers') {
+    host.innerHTML = `<div class="tjo">${row(4, cell() + cell() + cell() + cell())}<span class="hintbtn">${I.bulb}<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>`;
+    const h = q('.hintbtn'), full = h.innerHTML, cs = q('.tg').children; reset = () => { h.className = 'hintbtn'; h.innerHTML = full; [...cs].forEach(c => { c.textContent = ''; c.className = ''; }); };
+    fr.push([450, () => go(h)], ...[0, 1, 2].map(i => [i ? 520 : 480, () => { tap(); h.querySelectorAll('.dots i')[2 - i].className = ''; cs[i].textContent = i + 1; cs[i].className = 'pop'; }]),
+      [650, () => { h.className = 'hintbtn jk pop'; h.innerHTML = I.joker + '<b>1</b>'; }], [800, () => { tap(); h.lastChild.textContent = '0'; cs[3].textContent = 4; cs[3].className = 'pop hit'; }], [450, away]);
+  } else {
+    const P = [0, 1, 2, 5, 4, 3, 6, 7, 8], N = { 0: 1, 2: 2, 3: 3, 8: 4 }, pt = c => `${(c % 3) * 40 + 20},${((c / 3) | 0) * 40 + 20}`;
+    host.innerHTML = `<div class="tz">${row(3, Array.from({ length: 9 }, (_, i) => cell()).join(''))}<svg viewBox="0 0 120 120"><polyline points="${P.map(pt).join(' ')}" pathLength="8"/></svg>${Object.entries(N).map(([c, v]) => `<b data-c="${c}" style="left:${(c % 3) * 40 + 20}px;top:${((c / 3) | 0) * 40 + 20}px">${v}</b>`).join('')}</div>`;
+    const ln = q('polyline'), cs = q('.tg').children, on = k => { ln.style.strokeDashoffset = 8 - k; cs[P[k]].className = 'on'; const b = q(`b[data-c="${P[k]}"]`); if (b) b.className = 'on'; };
+    reset = () => { ln.style.transition = 'none'; ln.style.strokeDashoffset = 8; void ln.getBoundingClientRect(); ln.style.transition = ''; [...cs].forEach(c => { c.className = ''; }); qq('b').forEach(b => { b.className = ''; }); };
+    fr.push([500, () => go(cs[0])], [500, () => { tap(); on(0); }], ...P.slice(1).map((c, i) => [i ? 300 : 340, () => { go(cs[c], 300); on(i + 1); }]));
+  }
+  reset(); if (still) { fr.forEach(f => f[1]()); return; }
+  paw = document.createElement('span'); paw.className = 'tpaw'; paw.innerHTML = `<i>${PAW}</i>`; host.appendChild(paw); paw.style.transform = `translate(${host.clientWidth * .82}px,${host.clientHeight * .9}px)`;
+  const wait = ms => new Promise(r => setTimeout(r, ms)), ok = () => tuRun === run && host.isConnected;
+  (async () => { while (ok()) { for (const [ms, f] of fr) { await wait(ms); if (!ok()) return; f(); } await wait(1500); if (!ok()) return; reset(); } })();
+}
+function tutoMap(pid) {
+  tutoOff(); const run = tuRun, first = !S.seen.tu0 && fresh1(), sc = $('#scroller'), map = $('#map'), here = () => mapY(1) - sc.clientHeight * (sc.clientHeight < 460 ? .5 : .6);
+  map.classList.add('tuing');
+  tuEl = document.createElement('div'); tuEl.className = 'tuto'; tuEl.setAttribute('role', 'dialog'); tuEl.setAttribute('aria-modal', 'true');
+  tuEl.innerHTML = `<div class="tcard"><div class="tcat">${catSVG('happy')}</div><p class="tsay" role="status"></p><div class="tdemo" aria-hidden="true" dir="ltr" hidden></div><button class="btn main tnext"></button>${first ? `<button class="tpass">${T("Passer le tutoriel")}</button>` : ''}</div>`;
+  map.appendChild(tuEl);
+  const card = $('.tcard', tuEl), talk = (t, mood) => { const p = $('.tsay', tuEl), c = $('.tcat', tuEl); p.textContent = t; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); c.innerHTML = catSVG(mood); c.classList.remove('hey'); void c.offsetWidth; c.classList.add('hey'); };
+  const end = no => { S.seen['tu-' + pid] = 1; S.seen.tu0 = 1; if (no) S.seen.tuno = 1; save(); tutoOff(); if (no) { const a = $('.tarr'); if (a) a.remove(); } sc.scrollTo({ top: here(), behavior: reduced() ? 'auto' : 'smooth' }); };
+  const rule = () => { const d = $('.tdemo', tuEl); d.hidden = false; talk(TURULE[pid](), 'wow'); tuDemo(d, pid); $('.tnext', tuEl).textContent = T("C'est parti"); $('.tnext', tuEl).onclick = () => { sfx.tap(); end(); }; sc.scrollTo({ top: here() + sc.clientHeight * .22, behavior: 'auto' }); };
+  { const b = $('.tpass', tuEl); if (b) b.onclick = () => { sfx.tap(); end(true); }; }
+  if (!first) { rule(); $('.tnext', tuEl).focus({ preventScroll: true }); return; }
+  talk(T("Voici ton chemin : {n} niveaux t'attendent. Va le plus loin possible !", { n: MAX }), 'happy');
+  $('.tnext', tuEl).textContent = T("Suivant"); $('.tnext', tuEl).onclick = () => { sfx.tap(); fly = 0; rule(); }; $('.tnext', tuEl).focus({ preventScroll: true }); sfx.meow();
+  // la carte défile du premier boss jusqu'au niveau 1
+  let fly = 1; const to = () => mapY(1) - sc.clientHeight * .34;
+  if (reduced()) { requestAnimationFrame(() => { sc.scrollTop = to(); }); return; }
+  let t0 = 0; const step = t => { if (tuRun !== run || !fly) return; if (!t0) t0 = t; const k = Math.min(1, Math.max(0, (t - t0 - 350) / 2600)), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, a = mapY(CH) - sc.clientHeight * .3; sc.scrollTop = a + (to() - a) * e; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(() => requestAnimationFrame(step));
+}
+
+// étoiles, tesselles, boutique, jokers : quatre cartes, une phrase et une animation chacune
+const GI = () => ({ fin: IC_GRID,
+  err: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.900 2.900 5.300-6"/></svg>',
+  hint: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.500h6M10 20.500h4M8.800 14.500C7 13.200 6 11.500 6 9.500a6 6 0 0 1 12 0c0 2-1 3.700-2.800 5z"/><path d="M4 3.500l16 17"/></svg>' });
+const gainDue = () => S.seen.tu0 && !S.seen.tuno && !S.seen.tug && (S.stats.win || 0) >= 2 && (S.stats.win || 0) <= 15;
+function gainTour(done) {
+  S.seen.tug = 1; save(); tutoOff();
+  const C = [['etoiles', () => T("Chaque niveau a 3 étoiles : finis la grille, sans erreur et sans indice.")], ['tesselles', () => T("Chaque niveau réussi te rapporte des tesselles, la monnaie du jeu.")],
+    ['boutique', () => T("À la boutique, échange tes étoiles et tes tesselles contre des tenues, des couleurs et des motifs.")], ['jokers', () => T("Plus d'indices ? Un joker t'en donne un de plus. Gagnes-en un toutes les {n} victoires d'affilée !", { n: COMBO })]];
+  let k = 0; const el = tuEl = document.createElement('div'); el.className = 'tuto full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `<div class="tcard"><div class="tcat"></div><p class="tsay" role="status"></p><div class="tdemo" aria-hidden="true" dir="ltr"></div><div class="tdots">${C.map(() => '<i></i>').join('')}</div><button class="btn main tnext"></button><button class="tpass">${T("Passer")}</button></div>`;
+  $('#scrim').after(el);
+  const q = x => $(x, el), end = () => { sfx.tap(); tutoOff(); done(); }; el.quit = end;
+  const put = () => {
+    tuRun++; const p = q('.tsay'), c = q('.tcat'); p.textContent = C[k][1](); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
+    c.innerHTML = catSVG(k % 2 ? 'wow' : 'happy'); c.classList.remove('hey'); void c.offsetWidth; c.classList.add('hey');
+    $$('.tdots i', el).forEach((x, i) => { x.className = i === k ? 'on' : ''; }); q('.tnext').textContent = k < C.length - 1 ? T("Suivant") : T("Continuer"); if (k === C.length - 1) q('.tpass').style.visibility = 'hidden';
+    const d = q('.tdemo'), n = d.cloneNode(false); d.replaceWith(n); tuDemo(n, C[k][0]);
+  };
+  q('.tnext').onclick = () => { if (++k < C.length) { sfx.tap(); put(); } else end(); }; q('.tpass').onclick = end;
+  put(); q('.tnext').focus({ preventScroll: true });
+}
 
 /* ================= CARTE ================= */
 let mapPid = null;
@@ -3265,6 +3418,7 @@ function openMap(pid, fresh) {
   $('#combo').innerHTML = `${I.joker}<span>${T("Série")} <b>${S.combo % COMBO}/${COMBO}</b></span><i><i style="width:${(S.combo % COMBO) / COMBO * 100}%"></i></i>`;
   show('map');
   drawMap(fresh);
+  if (st.lvl === 1 && !S.seen.tuno && !S.seen['tu-' + pid] && !wipOf(pid, 1)) tutoMap(pid);
 }
 let zoneIO = null, mapY = null, nudgeT = 0;
 function drawMap(fresh) {
@@ -3284,6 +3438,10 @@ function drawMap(fresh) {
     z.innerHTML = (vpW() > 640 ? `<img class="zw" src="w-${zid(pid, ch)}w.webp" alt="" decoding="async">` : '') + zoneScene(pid, ch, true) + `<div class="zhead${ch > curCh ? ' far' : ''}"><span class="fogs"></span><div class="zcard"><b>${zoneName(pid, ch)}</b><small>${ch > curCh ? I.lock : done ? I.check : ''}${T("niveaux {a} à {b}", {a, b: a + CH - 1})}</small>${['meles', 'croises', 'fleches', 'mx'].includes(pid) ? `<small class="zth">${Gen.themeNames(pid, ch).slice(0, 3).join(', ')}</small>` : ''}</div></div>` + Array.from({ length: CH }, (_, i) => tile(a + i)).join(''); };
   floor.style.setProperty('--zh', H + 'px'); floor.classList.toggle('sm', small);
   floor.innerHTML = Array.from({ length: N }, (_, ch) => `<section class="zone" data-ch="${ch}"></section>`).join('') + `<div class="mapcat" id="mapcat">${catSVG('idle', true)}<p class="bubble">${MOOD_LINES[moodState()] ? pickOne(MOOD_LINES[moodState()]) : mapLine(pid)}</p></div>`;
+  if (cur === 1 && !S.seen.tuno) { // le chemin commence ici
+    const [x, y] = pos(1), left = x > W / 2, wd = Math.min(230, (left ? x : W - x) - 52);
+    floor.insertAdjacentHTML('beforeend', `<div class="tarr${left ? '' : ' rt'}" style="left:${(left ? x - 46 : x + 46).toFixed(1)}px;top:${((N - 1) * H + y).toFixed(1)}px;--w:${wd.toFixed(0)}px"><b>${T("Touche le niveau {n} pour jouer !", { n: 1 })}</b>${ARROW}</div>`);
+  }
   if (cur % CH === 1) $('#mapcat .bubble').classList.add('gone');
   const mc = $('#mapcat'), zones = $$('.zone', floor);
   [curCh, fresh ? chOfL(fresh) : curCh].forEach(c => fill(zones[c]));
@@ -3389,7 +3547,7 @@ $('#gameBack').onclick = () => {
   wipSave(); // on peut quitter sans rien perdre : la grille attend
   leaveGame();
 };
-function leaveGame() { coachStop(); const d = G && G.daily; G = null; if (d) openDefis('cal'); else openMap(mapPid || S.recent); }
+function leaveGame() { const d = G && G.daily; G = null; if (d) openDefis('cal'); else openMap(mapPid || S.recent); }
 $('#hintBtn').onclick = () => {
   if (!G || G.over) return;
   if (G.hl <= 0 && S.jokers <= 0) { noHintSheet(); return; }
@@ -3488,51 +3646,16 @@ function goalSheet(next) {
 }
 $('#goals').onclick = () => { if (G && !G.over) { sfx.tap(); goalSheet(T("Continuer")); } };
 
-/* ---------- premier niveau : la patte de Biscotte montre le geste sur la vraie grille ----------
-   Rien n'est bloqué : le joueur peut faire autre chose, le guide s'efface dès qu'il a compris. */
+/* ---------- règles de chaque jeu ---------- */
 const PAW = '<svg viewBox="0 0 60 78" aria-hidden="true"><path d="M17 74V34C10 32 7 26 8 19 10 8 20 4 30 4s20 4 22 15c1 7-2 13-9 15v40z" fill="#f2994a" stroke="#3a2333" stroke-width="3" stroke-linejoin="round"/><path d="M18.500 56h23M18.500 66h23" stroke="#d9762b" stroke-width="4"/><path d="M22 8v8M38 8v8" stroke="#3a2333" stroke-width="2.600" stroke-linecap="round"/><path d="M30 19c5 0 9 4 9 7s-4 4-9 4-9-1-9-4 4-7 9-7z" fill="#ffd9c2"/></svg>';
-let coachT = 0, pawEl = null, pawAn = null;
-function pawOff() { if (pawAn) pawAn.cancel(); pawAn = null; if (pawEl) pawEl.remove(); pawEl = null; $$('.coachon').forEach(x => x.classList.remove('coachon')); }
-// els : un seul élément = toucher ; plusieurs = glisser de l'un à l'autre
-function pawShow(host, els) {
-  pawOff(); els = els.filter(Boolean); if (!els.length) return;
-  const H = host.getBoundingClientRect(), z = window.ZK || 1, pt = els.map(e => { const r = e.getBoundingClientRect(); return [(r.left + r.width / 2 - H.left) / z + host.scrollLeft, (r.top + r.height / 2 - H.top) / z + host.scrollTop]; });
-  pawEl = document.createElement('i'); pawEl.className = 'paw'; pawEl.innerHTML = PAW; host.appendChild(pawEl);
-  const tr = ([x, y], k = 1) => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${k})`;
-  if (els.length < 2) els[0].classList.add('coachon');
-  if (reduced()) { pawEl.style.transform = tr(pt[0]); return; }
-  if (els.length < 2) pawAn = pawEl.animate([{ transform: tr(pt[0], 1.16) }, { transform: tr(pt[0], .94), offset: .45 }, { transform: tr(pt[0], .94), offset: .58 }, { transform: tr(pt[0], 1.16) }], { duration: 1250, iterations: Infinity, easing: 'ease-in-out' });
-  else { const n = pt.length - 1, a = .16, b = .8; pawAn = pawEl.animate([{ transform: tr(pt[0], 1.16), opacity: 0, offset: 0 }, { transform: tr(pt[0], 1.16), opacity: 1, offset: .08 }, ...pt.map((q, i) => ({ transform: tr(q, .96), opacity: 1, offset: a + (b - a) * i / n })), { transform: tr(pt[n], 1.16), opacity: 1, offset: .9 }, { transform: tr(pt[n], 1.16), opacity: 0, offset: 1 }], { duration: 1300 + 260 * n, iterations: Infinity }); }
-}
-const seen1 = e => e && e.offsetParent && e.getBoundingClientRect().width > 0;
-function coachStop() { clearInterval(coachT); coachT = 0; pawOff(); const gm = $('#game'); gm.classList.remove('coach'); }
-function coachStart(pid) {
-  const mine = G; let key = '', txt = '', last = 0, box = '';
-  coachStop(); if (!mine.mod.coach) return;
-  $('#game').classList.add('coach');
-  const tick = () => {
-    if (G !== mine || $('#game').hidden) { coachStop(); return; }
-    if (!$('#scrim').hidden) return;
-    const c = mine.over ? { end: '' } : mine.mod.coach();
-    if (c.end !== undefined) {
-      coachStop(); S.seen['co-' + pid] = 1; const k = { croises: 'cw-list2', mx: 'mx-intro', fleches: 'fl-intro' }[pid]; if (k) S.seen[k] = 1; save();
-      if (c.end) say(c.end, 'happy', 6500); return;
-    }
-    const e = c.els.filter(Boolean), r = e.length ? e[0].getBoundingClientRect() : { left: 0, top: 0 }, bx = [r.left, r.top, e.length].map(Math.round).join();
-    if (c.k !== key || bx !== box || (e.length === 1 && !e[0].classList.contains('coachon'))) { box = bx; pawShow($('#game'), e); }
-    const b = $('.bud-txt');
-    if (c.k !== key || (b && b.textContent !== txt && Date.now() - last > 3200)) { key = c.k; txt = c.say; last = Date.now(); say(txt, 'wow', 6e5); }
-    else if (b && b.textContent === txt) last = Date.now();
-  };
-  tick(); coachT = setInterval(tick, 220);
-}
 const RULES = {
   sudoku: () => T("Chaque ligne, colonne et bloc contient 1 à {n}.", { n: 9 }), meles: () => T("Retrouve tous les mots de la liste. Glisse le doigt de la première à la dernière lettre."),
   mx: () => INTROS['mx-intro'][1], fleches: () => INTROS['fl-intro'][1], croises: () => INTROS['cw-list2'][1], zip: () => T("Relie les nombres dans l'ordre, en passant par toutes les cases."),
 };
 function rulesSheet(back, only) {
   sfx.tap();
-  openSheet(`<h3>${T("Comment jouer")}</h3><div class="rulz">${(only ? [only] : ['sudoku', 'meles', 'mx', 'fleches', 'croises', 'zip']).map(k => `<div style="--c:${PATHS[k].c}"><i>${A.glyphIcon(k)}</i><p><b>${PATHS[k].name}</b>${RULES[k]()}</p></div>`).join('')}</div><button class="btn main" id="backL">${back ? T("Retour") : T("Continuer")}</button>`, 'legal');
+  openSheet(`<h3>${T("Comment jouer")}</h3><div class="rulz">${(only ? [only] : ['sudoku', 'meles', 'mx', 'fleches', 'croises', 'zip']).map(k => `<div style="--c:${PATHS[k].c}"><i>${A.glyphIcon(k)}</i><p><b>${PATHS[k].name}</b>${RULES[k]()}</p></div>`).join('')}</div>${only ? '' : `<button class="btn rwl" id="rwL">${I.star(true)}${I.tess}${I.joker}<span>${T("Étoiles, tesselles et jokers")}</span></button>`}<button class="btn main" id="backL">${back ? T("Retour") : T("Continuer")}</button>`, 'legal');
+  if ($('#rwL')) $('#rwL').onclick = () => { sfx.tap(); closeSheet(); gainTour(() => rulesSheet(back)); };
   $('#backL').onclick = () => { sfx.tap(); back ? back() : closeSheet(); }; $('#sheet').scrollTop = 0;
 }
 
@@ -3566,7 +3689,7 @@ function bossRules(p) {
   return [T("Grille de {w} × {h}", {w: p.n, h: p.n}), T("Seulement {n} nombres", {n: p.K}), T("{n} murs", {n: p.walls.length}), p.holes.length ? T("{n} caisses", {n: p.holes.length}) : ''].filter(Boolean);
 }
 function introCheck(p, pid, L, daily) {
-  if (!daily && L === 1 && S.p[pid].lvl === 1 && !S.seen['co-' + pid]) { const mine = G; setTimeout(() => { if (G === mine) coachStart(pid); }, 450); return; }
+  if (!daily && L === 1 && S.p[pid].lvl === 1) { S.seen['st-how'] = 1; const k = { croises: 'cw-list2', mx: 'mx-intro', fleches: 'fl-intro' }[pid]; if (k) S.seen[k] = 1; save(); return; }
   const keys = daily ? [] : ['st-how'], boss = p.boss && !daily;
   if (p.type === 'croises') { if (!boss) keys.push('cw-list2'); if (p.keys.length) keys.push('cw-keys'); }
   if (p.type === 'mx') { if (!boss) keys.push('mx-intro'); if (!boss && L >= 6 && p.gives.length < p.slots.length / 3) keys.push('fl-less'); if (p.myst.length) keys.push('cw-myst'); }
@@ -3594,7 +3717,7 @@ function introCheck(p, pid, L, daily) {
 }
 
 /* ---------- aide, partage, note, message ---------- */
-const VERSION = '1.0.6', FB_URL = 'https://script.google.com/macros/s/AKfycbwjv1YIdp_M2WaJVDIMz8FMQVXct2SqGAaZ-nRxiypgYrni-in6ciFAR367Mp7wxhU9/exec', PLAY = 'https://play.google.com/store/apps/details?id=fr.caltio.carreau', SHARE_URL = 'https://jumjamz.github.io/carreau/app/';
+const VERSION = '1.0.7', FB_URL = 'https://script.google.com/macros/s/AKfycbwjv1YIdp_M2WaJVDIMz8FMQVXct2SqGAaZ-nRxiypgYrni-in6ciFAR367Mp7wxhU9/exec', PLAY = 'https://play.google.com/store/apps/details?id=fr.caltio.carreau', SHARE_URL = 'https://jumjamz.github.io/carreau/app/';
 const NAT = () => (CAP && CAP.Reglages) || null;
 const rateDue = () => { const r = S.rate || {}; return !!NAT() && !r.stop && (r.n || 0) < 3 && (S.stats.win || 0) >= (r.w || 6) && (S.stats.t || 0) >= 420 && (!r.d || Date.now() - r.d > 30 * 864e5); };
 const openStore = () => { S.rate = { ...(S.rate || {}), stop: 1 }; save(); try { NAT().noter().catch(() => {}); } catch (e) {} };
@@ -3635,7 +3758,7 @@ function writeSheet() {
 
 /* ---------- victoire / échec ---------- */
 function won() {
-  if (G.over) return; G.over = true; coachStop(); if (!G.daily) { S.seen['co-' + G.pid] = 1; }
+  if (G.over) return; G.over = true;
   const { pid, L, puz, el, used, daily } = G, st = S.p[pid];
   wipClear(pid, daily, L);
   const mask = 1 | (G.err ? 0 : 2) | (used === 0 ? 4 : 0), had = daily ? 0 : objOf(pid, L), full = !daily && (had | mask) === 7 && had !== 7;
@@ -3690,7 +3813,7 @@ function winSheet(o) {
   if (o.chestCoins) setTimeout(() => { const c = $('.chestbox .chest'); if (!c) return; c.classList.add('open'); sfx.coin(); confetti(24); }, 900);
   const dbl = $('#dbl');
   if (dbl) dbl.onclick = () => Ads.show('reward', ok => { if (!ok) return; S.coins += o.coins; save(); dbl.disabled = true; dbl.textContent = 'Doublé !'; $('#gainN').textContent = '+' + o.coins * 2; sfx.coin(); confetti(18); });
-  const after = go => { if (MONETIZE && Ads.interstitialDue(o)) Ads.show('inter', go); else if (rateDue()) rateSheet(go); else go(); };
+  const after = go => { if (MONETIZE && Ads.interstitialDue(o)) Ads.show('inter', go); else if (gainDue()) gainTour(go); else if (rateDue()) rateSheet(go); else go(); };
   if (next) $('#goNext').onclick = () => { closeSheet(); after(() => startLevel(o.pid, o.L + 1)); };
   if ($('#goRe')) $('#goRe').onclick = () => { closeSheet(); after(() => startLevel(o.pid, o.L)); };
   $('#goMap').onclick = () => { closeSheet(); G = null; after(() => { if (o.daily) openDefis('cal'); else openMap(o.pid, o.first ? o.L : 0); }); };
@@ -4410,18 +4533,6 @@ MODS.sudoku = p => {
   render();
   return {
     fit: () => sizeBoard(board, n, n, 1),
-    coach: (() => { // deux cases évidentes : une ligne à compléter, puis une colonne ou un bloc
-      const lone = us => { for (const u of us) { const f = u.filter(i => !p.puzzle[i]); if (f.length === 1 && !ice.has(f[0])) return f[0]; } return -1; };
-      const a = lone(units.slice(0, n)), b = [...units.slice(n)].map(u => u.filter(i => !p.puzzle[i])).filter(f => f.length === 1 && f[0] !== a).map(f => f[0])[0] ?? -1;
-      const key = i => ctl.querySelector(`.pad [data-v="${p.solution[i]}"]`); if (a >= 0) { sel = a; render(); }
-      return () => {
-        const ok = i => i < 0 || cells[i] === p.solution[i], num = i => (cells[i] ? { k: 'x' + i, say: T("Il manque le {n}. Touche ce chiffre.", { n: p.solution[i] }), els: [key(i)] } : null);
-        if (noteMode || cells.filter((v, i) => v && !fixed[i]).length > 3) return { end: '' };
-        if (!ok(a)) return sel !== a ? { k: 'c' + a, say: T("Sur cette ligne, il ne manque qu'un chiffre. Touche la case."), els: [board.children[a]] } : num(a) || { k: 'n' + a, say: T("Sur cette ligne, il ne manque que le {n}. Touche ce chiffre.", { n: p.solution[a] }), els: [key(a)] };
-        if (!ok(b)) return sel !== b ? { k: 'c' + b, say: T("Ici aussi, il ne manque qu'un chiffre. Touche la case."), els: [board.children[b]] } : { k: 'n' + b, say: T("Il manque le {n}. Touche ce chiffre.", { n: p.solution[b] }), els: [key(b)] };
-        return { end: T("Bravo ! Chaque chiffre apparaît une seule fois par ligne, par colonne et par bloc. À toi !") };
-      };
-    })(),
     prog: () => { let a = 0, b = 0; for (let i = 0; i < N; i++) if (!fixed[i]) { b++; if (cells[i]) a++; } return b ? a / b : 1; },
     state: () => (cells.some((v, i) => v && !fixed[i]) || notes.some(Boolean) || errs ? { c: cells.map((v, i) => (fixed[i] ? 0 : v)), n: notes, h: hinted.map((x, i) => (x ? i : -1)).filter(i => i >= 0), i: [...ice], e: errs, le: lastErr } : null),
     restore(o) {
@@ -4542,11 +4653,6 @@ MODS.meles = p => {
       return sizeBoard(board, n, n);
     },
     prog: () => found.size / p.words.length,
-    coach: () => {
-      if (found.size) return { end: T("Bravo ! Trouve les autres mots de la liste.") };
-      const flat = w => ((w.cells[0] / n) | 0) === ((w.cells[w.cells.length - 1] / n) | 0), w = p.words.filter(flat).sort((x, y) => x.word.length - y.word.length)[0] || p.words[0];
-      return start >= 0 ? { k: 'w', say: T("{w} se cache ici. Glisse de la première à la dernière lettre.", { w: w.word }), els: [] } : { k: 'w', say: T("{w} se cache ici. Glisse de la première à la dernière lettre.", { w: w.word }), els: w.cells.map(i => board.children[i]) };
-    },
     state: () => (found.size || G.used || G.bonusDone ? { f: [...found], g: fog.map(f => [...f]), t: [...tipped] } : null),
     restore(o) {
       const pal = SURL[S.eq.surl] || HUES;
@@ -4743,17 +4849,6 @@ function wordGame(p, o) {
   return {
     api,
     fit: () => sizeBoard(board, W, H, o.gap),
-    coach: (() => {
-      let k0 = -1;
-      return () => {
-        if (k0 < 0) { const miss = k => slots[k].cells.filter(c => !letters[c]).length; k0 = slots.map((x, k) => k).filter(k => !solved[k]).sort((x, y) => miss(x) - miss(y) || x - y)[0]; if (k0 === undefined) return { end: '' }; cur = k0; sel = firstFree(k0); active = true; render(); }
-        const s2 = slots[k0], c = s2.cells.find(q => letters[q] !== g[q]);
-        if (c === undefined) return { end: free ? T("Bravo ! Touche une autre case pour changer de mot. La grille est vérifiée à la fin.") : T("Bravo ! La flèche montre où va chaque réponse. Touche une autre définition.") };
-        if (cur !== k0) return { end: '' }; // le joueur explore : on le laisse faire
-        const kb = ctl.querySelector(`.kb [data-k="${g[c]}"]`), here = sel === c && seen1(kb);
-        return { k: 'l' + c + (here ? 'k' : ''), say: T("Lis la définition : la réponse est {w}. Écris les lettres qui manquent.", { w: s2.word || s2.cells.map(q => g[q]).join('') }), els: [here ? kb : board.children[c]] };
-      };
-    })(),
     prog: () => { let a = 0, b = 0; for (let i = 0; i < N; i++) if (g[i] !== '#' && kind[i] !== 'give') { b++; if (letters[i]) a++; } return b ? a / b : 1; },
     state: () => (letters.some((x, i) => x && kind[i] !== 'give') || G.used ? { l: letters.map(x => x || '.'), k: kind, lk: locked.map(x => (x ? 1 : 0)), s: solved.map(x => (x ? 1 : 0)), f: failed ? 1 : 0 } : null),
     restore(q) {
@@ -4881,17 +4976,6 @@ MODS.croises = p => {
     pick = pick === k ? -1 : k; sfx.tap(); showCand();
   };
   [$('#cwp'), $('#side').firstElementChild].forEach(x => { if (x) x.addEventListener('click', onChip); }); // sur des éléments recréés à chaque partie
-  // premier niveau : une ligne de cases, puis le seul mot qui y entre
-  { let t = -1;
-    m.coach = () => {
-      if (t < 0) { const free1 = k => !slots[k].cells.every(c => api.letters[c]), fits = k => slots.filter((x, q) => !api.used(q) && x.cells.length === slots[k].cells.length && slots[k].cells.every((c, j) => !api.letters[c] || api.letters[c] === x.word[j])).length;
-        t = slots.map((x, k) => k).filter(free1).sort((a, b) => fits(a) - fits(b) || slots[b].cells.length - slots[a].cells.length)[0]; if (t === undefined) return { end: '' }; }
-      const n0 = slots.filter((x, k) => api.used(k)).length - p.anchors.length, w = slots[t].word;
-      if (api.used(t) || n0 > 0) return { end: T("Bravo ! Les lettres communes t'aident pour la suite. Rien n'est vérifié avant la fin.") };
-      const cell = slots[t].cells.find(c => !api.letters[c] && slots.filter(x => x.cells.includes(c)).length === 1) ?? slots[t].cells.find(c => !api.letters[c]);
-      if (pick === t || !(api.active && api.cur === t)) return { k: 'c', say: T("Ces {n} cases attendent un mot. Touche-les.", { n: w.length }), els: [$('.cc').children[cell]] };
-      return { k: 'w', say: T("Touche {w} dans la liste.", { w }), els: [$$(`.wl .chip[data-k="${t}"]`).find(seen1)] };
-    }; }
   // la grille prend toute la largeur, la liste occupe tout ce qui reste dessous
   $('#game').classList.add('is-cw');
   m.fit = () => {
@@ -5034,12 +5118,6 @@ MODS.zip = p => {
   return {
     fit: () => sizeBoard(board, n, n, 2),
     prog: () => (path.length - 1) / (M - 1),
-    coach: () => {
-      const i2 = p.solution.findIndex(c => clue[c] === 2), i3 = p.solution.findIndex(c => clue[c] === 3), nx = nextClue(), same = path.every((c, k) => c === p.solution[k]);
-      if (nx > 3 || (nx === 3 && !same)) return { end: T("C'est ça ! Relie la suite et remplis toutes les cases.") };
-      const to = nx === 2 ? i2 : i3, from = same ? path.length - 1 : 0, els = drag ? [] : p.solution.slice(from, to + 1).map(c => board.children[c]);
-      return nx === 2 ? { k: 'a', say: T("Pars du 1 et glisse jusqu'au 2."), els } : { k: 'b', say: T("Continue vers le 3, sans laisser de case vide."), els };
-    },
     state: () => (path.length > 1 ? { p: path } : null),
     restore(o) { path = o.p.slice(); render(); },
     hint() {
@@ -5071,6 +5149,7 @@ function nativeSetup() {
   try {
     CAP.App.addListener('backButton', () => {
       if (document.querySelector('.adov')) return;
+      if (tuEl && tuEl.quit) { tuEl.quit(); return; }
       if (!$('#scrim').hidden) { if (!(G && G.over)) closeSheet(); else { const b = $('#goMap') || $('#quit'); if (b) b.click(); } return; }
       if (!$('#game').hidden) { $('#gameBack').click(); return; }
       if (!$('#map').hidden) { $('#mapBack').click(); return; }
